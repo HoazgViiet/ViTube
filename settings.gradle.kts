@@ -22,7 +22,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LibreTube"
+rootProject.name = "ViTube"
 
 include(":app")
 include(":baselineprofile")

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="vitube_origin">Phát triển từ LibreTube · GPL-3.0</string>
     <string name="startpage">Trang chủ</string>
     <string name="subscriptions">Danh sách đăng ký</string>
     <string name="library">Thư viện</string>

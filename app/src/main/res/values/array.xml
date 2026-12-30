@@ -36,6 +36,7 @@
 
     <string-array name="accents">
         <item>@string/material_you</item>
+        <item>@string/vitube_color_scheme</item>
         <item>@string/color_red</item>
         <item>@string/color_blue</item>
         <item>@string/color_yellow</item>
@@ -47,6 +48,7 @@
 
     <string-array name="accentsValue">
         <item>my</item>
+        <item>vitube</item>
         <item>red</item>
         <item>blue</item>
         <item>yellow</item>

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">LibreTube</string>
+    <string name="app_name" translatable="false">ViTube</string>
+    <string name="vitube_color_scheme" translatable="false">ViTube</string>
+    <string name="vitube_origin">Based on LibreTube · GPL-3.0</string>
     <string name="startpage">Home</string>
     <string name="subscriptions">Subscriptions</string>
     <string name="library">Library</string>

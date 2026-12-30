@@ -1,5 +1,10 @@
+# ViTube
+
+ViTube is a community fork of [LibreTube](https://github.com/libre-tube/LibreTube) with a distinct visual identity, a teal day/night theme, and a refreshed Android layout. The original project and its contributors are credited below. This fork is not an official YouTube or LibreTube release.
+
+The download links in the original project section below point to upstream LibreTube; ViTube builds, when available, are published on [this fork’s Releases page](https://github.com/HoazgViiet/ViTube/releases).
+
 <div align="center">
-  <img src="assets/banners/gh-banner.png" width="auto" height="auto" alt="LibreTube">
 
 [![GPL-v3](assets/widgets/license-widget.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
 </div><div align="center" style="width:100%; display:flex; justify-content:space-between;">
