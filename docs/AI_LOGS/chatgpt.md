@@ -56,3 +56,8 @@ Nhánh làm việc: ai/chatgpt. Chỉ ChatGPT/điều phối viên cập nhật 
 - Kiểm tra tĩnh: 3 XML parse hợp lệ, 556/556 khóa cần dịch EN/VI không thiếu, không trùng tên. Thêm 2 JUnit tests (6 assertion) cho logic giữ/lọc Shorts, **chưa chạy** do môi trường chat không có Android SDK/Kotlin compiler. Không khẳng định đã build/runtime.
 - Giới hạn rõ: không ẩn tab Shorts riêng của kênh, Shorts trong video liên quan hay video đã lưu/lịch sử; metadata không đánh dấu Shorts vẫn hiện, không tước quyền người dùng. Khởi động lại để áp dụng; cần Codex kiểm thử phân trang và trạng thái cache. Mặc định không đổi các lựa chọn cũ.
 - Handoff: Codex build từ commit VI-009, test VI-008 và VI-009 trước khi thay code player; Antigravity review UI song song nhưng không chỉnh file đang thuộc ChatGPT/Codex. Không merge master, không sửa nhánh AI khác.
+
+## 31/12/2026 (GMT+7) — VI-017 (logo ViTube do chủ dự án cung cấp)
+- Trạng thái: IN_PROGRESS; nhánh ai/chatgpt; base d43e17e7b87b628ea0b0402690b903fc9ceba59b.
+- Phạm vi: assets/branding/vitube-logo-original.webp, drawable-nodpi logo, drawable foreground/monochrome (main + debug), mipmap mặc định/round (main + debug), màu nền launcher và SplashScreenTheme. Không sửa layout Home/Library, trình phát, package ID, lựa chọn icon khác, theme toàn app hoặc nhật ký của AI khác.
+- Yêu cầu: dùng ảnh logo đỏ-cam trên nền tối chủ dự án gửi. Giữ file nguồn, tạo biến thể kỹ thuật đúng vùng an toàn Android; không tự đổi màu giao diện. Kiểm thử Android chưa chạy.
