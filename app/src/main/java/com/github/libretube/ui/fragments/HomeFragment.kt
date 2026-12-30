@@ -111,42 +111,19 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             fetchHomeFeed()
         }
 
-        binding.trendingRegion.setOnClickListener {
-            TrendsFragment.showChangeRegionDialog(requireContext()) {
-                fetchHomeFeed()
-            }
+        binding.trendingRegion.isGone = true
+        binding.trendingCategory.isGone = true
+        binding.homeTab.setOnClickListener { fetchHomeFeed() }
+        binding.musicTab.setOnClickListener {
+            PreferenceHelper.putString(PreferenceKeys.TRENDING_CATEGORY, TrendingCategory.MUSIC.name)
+            findNavController().navigate(R.id.action_homeFragment_to_trendsFragment)
         }
-
-        val trendingCategories = MediaServiceRepository.instance.getTrendingCategories()
-        binding.trendingCategory.isVisible = trendingCategories.size > 1
-        binding.trendingCategory.setOnClickListener {
-            val currentTrendingCategoryPref = PreferenceHelper.getString(
-                PreferenceKeys.TRENDING_CATEGORY,
-                TrendingCategory.GAMING.name
-            ).let { categoryName -> trendingCategories.first { it.name == categoryName } }
-
-            val categories = trendingCategories.map { category ->
-                category to getString(category.titleRes)
-            }
-
-            var selected = trendingCategories.indexOf(currentTrendingCategoryPref)
-            MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.category)
-                .setSingleChoiceItems(
-                    categories.map { it.second }.toTypedArray(),
-                    selected
-                ) { _, checked ->
-                    selected = checked
-                }
-                .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.okay) { _, _ ->
-                    PreferenceHelper.putString(
-                        PreferenceKeys.TRENDING_CATEGORY,
-                        trendingCategories[selected].name
-                    )
-                    fetchHomeFeed()
-                }
-                .show()
+        binding.subscriptionsTab.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_subscriptionsFragment)
+        }
+        binding.liveTab.setOnClickListener {
+            PreferenceHelper.putString(PreferenceKeys.TRENDING_CATEGORY, TrendingCategory.LIVE.name)
+            findNavController().navigate(R.id.action_homeFragment_to_trendsFragment)
         }
 
         binding.refreshButton.setOnClickListener {
