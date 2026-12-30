@@ -15,32 +15,37 @@
             android:id="@+id/scroll"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone"
-            tools:visibility="visible"
             android:scrollbars="none"
-            android:overScrollMode="never">
+            android:visibility="gone"
+            tools:visibility="visible">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:paddingTop="8dp"
-                android:paddingBottom="20dp">
+                android:paddingBottom="84dp">
 
                 <LinearLayout
                     android:id="@+id/featuredTV"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="12dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="4dp"
-                    android:gravity="center_vertical"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="6dp"
                     android:background="@drawable/vitube_section_ripple"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
                     android:orientation="horizontal"
+                    android:paddingEnd="8dp"
                     android:visibility="gone">
 
                     <TextView
                         style="@style/HomeCategoryTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="2"
                         android:text="@string/featured"
                         app:drawableEndCompat="@drawable/ic_arrow_right" />
 
@@ -53,6 +58,7 @@
                     android:clipToPadding="false"
                     android:nestedScrollingEnabled="false"
                     android:orientation="horizontal"
+                    android:paddingHorizontal="8dp"
                     android:visibility="gone"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     tools:visibility="visible" />
@@ -62,15 +68,21 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="12dp"
-                    android:layout_marginTop="12dp"
-                    android:layout_marginBottom="4dp"
-                    android:gravity="center_vertical"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp"
                     android:background="@drawable/vitube_section_ripple"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
                     android:orientation="horizontal"
+                    android:paddingEnd="8dp"
                     android:visibility="gone">
 
                     <TextView
                         style="@style/HomeCategoryTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="2"
                         android:text="@string/continue_watching"
                         app:drawableEndCompat="@drawable/ic_arrow_right" />
 
@@ -83,6 +95,7 @@
                     android:clipToPadding="false"
                     android:nestedScrollingEnabled="false"
                     android:orientation="horizontal"
+                    android:paddingHorizontal="8dp"
                     android:visibility="gone"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
@@ -91,11 +104,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="12dp"
-                    android:layout_marginTop="12dp"
-                    android:layout_marginBottom="4dp"
-                    android:gravity="center_vertical"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp"
                     android:background="@drawable/vitube_section_ripple"
-                    android:paddingEnd="12dp"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:paddingEnd="8dp"
                     android:visibility="gone"
                     tools:visibility="visible">
 
@@ -103,9 +117,9 @@
                         style="@style/HomeCategoryTitle"
                         android:layout_width="0dp"
                         android:layout_weight="1"
+                        android:background="@null"
                         android:ellipsize="end"
                         android:maxLines="2"
-                        android:background="@null"
                         android:text="@string/trending"
                         app:drawableEndCompat="@drawable/ic_arrow_right" />
 
@@ -115,8 +129,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
-                        app:icon="@drawable/ic_frame"
-                        android:tooltipText="@string/category"/>
+                        android:contentDescription="@string/category"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        android:tooltipText="@string/category"
+                        app:icon="@drawable/ic_frame" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/trending_region"
@@ -124,9 +141,12 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
-                        android:layout_marginStart="5dp"
-                        app:icon="@drawable/ic_region"
-                        android:tooltipText="@string/region"/>
+                        android:layout_marginStart="6dp"
+                        android:contentDescription="@string/region"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        android:tooltipText="@string/region"
+                        app:icon="@drawable/ic_region" />
 
                 </LinearLayout>
 
@@ -139,7 +159,9 @@
                         android:id="@+id/trendingRV"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:clipToPadding="false"
                         android:nestedScrollingEnabled="false"
+                        android:paddingHorizontal="8dp"
                         android:visibility="gone"
                         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                         app:spanCount="2" />
@@ -151,15 +173,21 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="12dp"
-                    android:layout_marginTop="12dp"
-                    android:layout_marginBottom="4dp"
-                    android:gravity="center_vertical"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp"
                     android:background="@drawable/vitube_section_ripple"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
                     android:orientation="horizontal"
+                    android:paddingEnd="8dp"
                     android:visibility="gone">
 
                     <TextView
                         style="@style/HomeCategoryTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="2"
                         android:text="@string/bookmarks"
                         app:drawableEndCompat="@drawable/ic_arrow_right" />
 
@@ -172,6 +200,7 @@
                     android:clipChildren="false"
                     android:clipToPadding="false"
                     android:nestedScrollingEnabled="false"
+                    android:paddingHorizontal="8dp"
                     android:visibility="gone"
                     app:layoutManager="com.google.android.material.carousel.CarouselLayoutManager" />
 
@@ -180,15 +209,21 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="12dp"
-                    android:layout_marginTop="12dp"
-                    android:layout_marginBottom="4dp"
-                    android:gravity="center_vertical"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp"
                     android:background="@drawable/vitube_section_ripple"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
                     android:orientation="horizontal"
+                    android:paddingEnd="8dp"
                     android:visibility="gone">
 
                     <TextView
                         style="@style/HomeCategoryTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="2"
                         android:text="@string/playlists"
                         app:drawableEndCompat="@drawable/ic_arrow_right" />
 
@@ -201,6 +236,7 @@
                     android:clipChildren="false"
                     android:clipToPadding="false"
                     android:nestedScrollingEnabled="false"
+                    android:paddingHorizontal="8dp"
                     android:visibility="gone"
                     app:layoutManager="com.google.android.material.carousel.CarouselLayoutManager" />
 
@@ -212,45 +248,79 @@
 
     <LinearLayout
         android:id="@+id/nothing_here"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
         android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="16dp"
         android:visibility="gone">
 
-        <ImageView
-            android:id="@+id/listIV"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_gravity="center"
-            android:layout_marginBottom="16dp"
-            android:src="@drawable/ic_list" />
-
-        <TextView
-            android:layout_width="wrap_content"
+        <ScrollView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="@string/emptyList"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:fillViewport="true"
+            android:scrollbars="none">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/refresh_button"
-            style="@style/Widget.Material3Expressive.Button"
-            android:layout_width="150dp"
-            android:layout_height="50dp"
-            android:layout_gravity="center"
-            android:layout_marginTop="20dp"
-            android:text="@string/retry" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/vitube_empty_card_bg"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="28dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/change_instance"
-            style="@style/Widget.Material3Expressive.Button"
-            android:layout_width="150dp"
-            android:layout_height="50dp"
-            android:layout_gravity="center"
-            android:layout_marginTop="5dp"
-            android:text="@string/change_instance" />
+                <ImageView
+                    android:id="@+id/listIV"
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/vitube_empty_icon_bg"
+                    android:contentDescription="@null"
+                    android:padding="20dp"
+                    android:src="@drawable/ic_list"
+                    app:tint="?attr/colorOnPrimaryContainer" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:gravity="center"
+                    android:text="@string/emptyList"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/refresh_button"
+                    style="@style/Widget.Material3Expressive.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="20dp"
+                    android:minWidth="196dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="24dp"
+                    android:paddingVertical="12dp"
+                    android:text="@string/retry" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/change_instance"
+                    style="@style/Widget.Material3Expressive.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:minWidth="196dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="24dp"
+                    android:paddingVertical="12dp"
+                    android:text="@string/change_instance" />
+            </LinearLayout>
+
+        </ScrollView>
     </LinearLayout>
 
     <com.google.android.material.loadingindicator.LoadingIndicator
