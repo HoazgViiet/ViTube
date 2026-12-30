@@ -26,4 +26,4 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - Quyết định / giới hạn: không sao chép APK/JDK/SDK/cache/khóa ký/dữ liệu nhạy cảm vào repo; không cập nhật TASKS.md hoặc PROJECT_STATUS.md. Kết quả xác nhận artifact tồn tại và không rỗng, chưa chứng minh runtime.
 - Blocker: `git fetch` local bị từ chối quyền ghi `.git/FETCH_HEAD`; dùng GitHub API chỉ đọc để đối chiếu remote ai/codex. Commit/push local cần quyền ghi Git metadata.
 - Bước tiếp theo / người nhận bàn giao: Hoàng Việt/điều phối viên review kết quả và kiểm thử runtime theo VI-005 khi có thiết bị phù hợp.
-- Đồng bộ: LOCAL ONLY (chờ commit/push nhật ký riêng lên ai/codex).
+- Đồng bộ: PUSHED — commit 3cc3d5b38 đã được đẩy thành công lên ai/codex.
