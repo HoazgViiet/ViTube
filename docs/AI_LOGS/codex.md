@@ -42,3 +42,28 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - Blocker: chưa xác định được JDK 17 và Android SDK 36 trong môi trường process hiện tại.
 - Bước tiếp theo / người nhận bàn giao: hoàn tất dò cấu hình Android sẵn có, tạo worktree riêng từ baseline đã xác nhận và chạy test/build; nếu toolchain thực sự không khả dụng, báo blocker kèm kết quả dò.
 - Đồng bộ: LOCAL ONLY (checkpoint trước khi bắt đầu test).
+
+## 2026-12-31 01:04 (GMT+7) — VI-010 (kết quả baseline)
+- AI: Codex
+- Trạng thái: BLOCKED
+- Nhánh / base SHA: worktree `ai/vi-010-baseline` / `d43e17e7b87b628ea0b0402690b903fc9ceba59b`; nhật ký cập nhật trên `ai/codex`.
+- Phạm vi file: chỉ docs/AI_LOGS/codex.md. Worktree test riêng tại D:\ViTube-v2-test; không sửa mã nguồn.
+- Đã thực hiện: xác minh worktree sạch và đúng SHA; thử đúng lệnh test/build theo phiếu.
+- Kiểm thử: `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` — FAIL trước khi Gradle khởi chạy: `JAVA_HOME is not set and no 'java' command could be found in your PATH.` Do đó JUnit/assemble không chạy, không tạo APK mới; smoke test Android NOT RUN.
+- Bằng chứng: fetch xác nhận `origin/ai/chatgpt` ở baseline d43e17e7; dò PATH, biến môi trường, vị trí JDK/SDK chuẩn, profile người dùng, D:\Program Files và cây D:\ViTube-master không tìm thấy `java.exe`, `adb.exe` hoặc SDK 36/local SDK config.
+- Quyết định / giới hạn: không cài thêm phần mềm vì phiếu yêu cầu tái sử dụng môi trường; giữ nguyên D:\ViTube-master, APK cũ và nhánh Antigravity. Không merge master.
+- Blocker: toolchain Android/JDK 17 không khả dụng trong shell phiên này.
+- Bước tiếp theo / người nhận bàn giao: cung cấp/khôi phục đường dẫn JDK 17 và SDK 36 sẵn có, sau đó chạy lại cả unit test và assemble từ SHA baseline.
+- Đồng bộ: LOCAL ONLY (chờ commit/push nhật ký riêng).
+
+## 2026-12-31 01:04 (GMT+7) — VI-011 (triage tĩnh sau blocker baseline)
+- AI: Codex
+- Trạng thái: IN_PROGRESS (nguyên nhân runtime chưa xác minh)
+- Nhánh / base SHA: worktree `ai/vi-010-baseline` / `d43e17e7b87b628ea0b0402690b903fc9ceba59b`.
+- Phạm vi: đọc luồng `OnlinePlayerService.kt`, `NewPipeMediaServiceRepository.kt`, `PlayerViewModel.kt`; chỉ đọc callback buffering/error trong `PlayerFragment.kt`, không sửa file UI.
+- Đã thực hiện: đọc cách map HLS/DASH và StreamType, lựa chọn DASH/HLS, xử lý lỗi lấy stream và callback buffering.
+- Quan sát tĩnh: `getStreams()` chuyển HLS/DASH và loại stream từ response; service dùng DASH khi nhánh video phù hợp, HLS là fallback. PlayerFragment có buffering timeout 10 phút rồi pause. Đây chỉ là đường đi/hypothesis để điều tra, chưa chứng minh liên quan lỗi live xoay vô hạn.
+- Kiểm thử: NOT RUN — không có JDK/SDK/thiết bị để tái hiện hoặc lấy logcat.
+- File thay đổi: chỉ docs/AI_LOGS/codex.md; mã nguồn không đổi.
+- Blocker / bước tiếp theo: cần baseline APK chạy được, thiết bị/emulator và logcat đã che định danh cho một live lỗi cùng một video thường đối chứng; sau đó phân loại extraction/network/manifest/decoder trước khi sửa.
+- Đồng bộ: LOCAL ONLY (chờ commit/push nhật ký riêng).
