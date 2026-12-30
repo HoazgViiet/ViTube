@@ -54,7 +54,7 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - Quyết định / giới hạn: không cài thêm phần mềm vì phiếu yêu cầu tái sử dụng môi trường; giữ nguyên D:\ViTube-master, APK cũ và nhánh Antigravity. Không merge master.
 - Blocker: toolchain Android/JDK 17 không khả dụng trong shell phiên này.
 - Bước tiếp theo / người nhận bàn giao: cung cấp/khôi phục đường dẫn JDK 17 và SDK 36 sẵn có, sau đó chạy lại cả unit test và assemble từ SHA baseline.
-- Đồng bộ: LOCAL ONLY (chờ commit/push nhật ký riêng).
+- Đồng bộ: PUSHED — commit b72a59713 đã được đẩy lên ai/codex.
 
 ## 2026-12-31 01:04 (GMT+7) — VI-011 (triage tĩnh sau blocker baseline)
 - AI: Codex
@@ -66,4 +66,4 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - Kiểm thử: NOT RUN — không có JDK/SDK/thiết bị để tái hiện hoặc lấy logcat.
 - File thay đổi: chỉ docs/AI_LOGS/codex.md; mã nguồn không đổi.
 - Blocker / bước tiếp theo: cần baseline APK chạy được, thiết bị/emulator và logcat đã che định danh cho một live lỗi cùng một video thường đối chứng; sau đó phân loại extraction/network/manifest/decoder trước khi sửa.
-- Đồng bộ: LOCAL ONLY (chờ commit/push nhật ký riêng).
+- Đồng bộ: PUSHED — nội dung VI-011 đã được đẩy cùng commit b72a59713 trên ai/codex.
