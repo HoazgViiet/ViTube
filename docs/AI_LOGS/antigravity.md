@@ -74,3 +74,37 @@ Nhánh mặc định: ai/antigravity. Chỉ Antigravity/chủ dự án cập nh�
 - Blocker: thiếu Android SDK/emulator tại workspace hiện tại.
 - Bước tiếp theo / người nhận bàn giao: chỉnh sửa 4 layout và tạo 3 drawable chuyên biệt trong phạm vi đã đăng ký.
 - Đồng bộ: LOCAL ONLY.
+
+## 2026-12-31 01:06 (GMT+7) — VI-013 (Hoàn tất nâng cấp UI/UX Home, Library, Video Row & Tag)
+- AI: Antigravity
+- Trạng thái: REVIEW
+- Nhánh / base SHA: ai/antigravity / e0be9252a7e5ccb3a5ea1427271054ef9b6884b5
+- Phạm vi file dự kiến (hoặc chỉ đọc): `fragment_home.xml`, `fragment_library.xml`, `video_row.xml`, `video_tag_row.xml`, và drawable mới chuyên biệt.
+- Mục tiêu / tiêu chí nghiệm thu: nâng cấp UI/UX ViTube 2.0 theo bảng phát hiện VI-004, giữ nhận diện teal, giữ nguyên resource ID & ViewBinding, không đụng file thuộc quyền ChatGPT/Codex.
+- Đã thực hiện (chỉ nêu việc thực đã làm):
+  - Tạo 2 drawable mới chuyên biệt: `vitube_empty_icon_bg.xml` (nền tròn `colorPrimaryContainer` + viền `colorOutlineVariant`) và `vitube_empty_card_bg.xml` (thẻ trạng thái trống bo `24dp` dùng `colorSurfaceContainerLow` + viền mảnh `colorOutlineVariant`). Không tạo `vitube_tag_chip_bg.xml` để tránh file thừa do `MaterialCardView` trong `video_tag_row.xml` áp trực tiếp token màu và viền.
+  - `fragment_home.xml`: giữ nguyên toàn bộ ID (`HomeFragmentBinding`); bổ sung `paddingHorizontal="8dp"` + `clipToPadding="false"` cho 5 `RecyclerView`, bỏ `overScrollMode="never"`, nâng `paddingBottom="84dp"`, thêm `minHeight="48dp"` và `ellipsize="end"` cho các tiêu đề mục; thêm `contentDescription` + `48dp` chạm cho `trending_category` & `trending_region`; nâng cấp `nothing_here` thành thẻ `vitube_empty_card_bg` bọc `ScrollView` để không cắt khi xoay ngang/font lớn, thay nút cố định `150dp x 50dp` bằng nút co giãn (`minWidth="196dp"`, `minHeight="48dp"`, `change_instance` kiểu tonal).
+  - `fragment_library.xml`: giữ nguyên toàn bộ ID (`FragmentLibraryBinding`); sửa lỗi `watch_history` + `downloads` xung đột `width_percent="0.5"` sang horizontal chain `0dp` + `horizontal_weight="1"` + `layout_goneMarginEnd="0dp"` + `maxLines="2"` + style tonal bo `16dp`; thêm `paddingBottom="96dp"` + `clipToPadding="false"` cho `NestedScrollView` tránh FAB che mục cuối; thêm `contentDescription` cho `create_playlist` FAB và `sortTV` (`minHeight="48dp"`); nâng cấp `nothing_here` với `vitube_empty_card_bg` và `vitube_empty_icon_bg`.
+  - `video_row.xml`: giữ nguyên toàn bộ ID (`VideoRowBinding`); thêm `scaleType="centerCrop"` và `contentDescription="@null"` cho `thumbnail` & `channel_image`; đồng bộ lề trái `12dp` cho tiêu đề/thông tin/kênh; sửa `video_info_container` ràng `End_toStartOf="@id/download_badge"` tránh đè badge; ràng `channel_container` `0dp` tới `parent` để tên kênh dài ellipsize sạch; nâng `thumbnail_duration` lên `12sp` bold, đồng nhất `colorOnSurfaceVariant` cho `channel_name` & `file_size`, thêm `contentDescription` cho `download_badge` (tint `colorPrimary`) & `resumePauseBtn`.
+  - `video_tag_row.xml`: giữ nguyên `FrameLayout` + `@id/tag_text` (`VideoTagRowBinding`), đặt `minHeight="48dp"` ở root để đạt vùng chạm 48dp, styled `MaterialCardView` thành pill tonal `20dp` (`colorSurfaceContainerHigh` + viền `colorOutlineVariant`, `0dp` elevation).
+- File thay đổi:
+  - `app/src/main/res/drawable/vitube_empty_icon_bg.xml` (mới)
+  - `app/src/main/res/drawable/vitube_empty_card_bg.xml` (mới)
+  - `app/src/main/res/layout/fragment_home.xml`
+  - `app/src/main/res/layout/fragment_library.xml`
+  - `app/src/main/res/layout/video_row.xml`
+  - `app/src/main/res/layout/video_tag_row.xml`
+  - `docs/AI_LOGS/antigravity.md`
+- Kiểm thử:
+  - PowerShell `[xml]` parse hợp lệ: **PASS** (6/6 file XML mới/sửa).
+  - Kiểm tra đối chiếu ViewBinding IDs & widget: **PASS** (`missing=0` trên cả 4 layout).
+  - Kiểm tra tham chiếu drawable trong 4 layout: **PASS** (`MISSING_DRAWABLE=0`).
+  - `.\gradlew.bat :app:assembleDebug` / `:app:testDebugUnitTest` / smoke test Android sáng-tối/font lớn/xoay màn hình: **NOT RUN** (thiếu `ANDROID_HOME`/Android SDK/emulator tại workspace hiện tại; bản build `VI-010` chưa có kết quả từ Codex).
+- Bằng chứng: commit `c120538c1de0c789531ac9b2ee09186452aaebaa` trên nhánh `ai/antigravity`.
+- Quyết định / giới hạn: chưa chỉnh `fragment_player.xml` (thuộc quyền Codex `VI-011`/`VI-012`), chưa chỉnh `strings.xml`, `activity_settings.xml`, `BasePreferenceFragment.kt` hay `fragment_nointernet.xml` (chưa nằm trong phạm vi đầu tiên của `VI-013`). Đề xuất chuỗi cho ChatGPT:
+  - `audio_only_mode_summary` (values-vi): đổi `"LibreTube"` -> `"ViTube"` (`"Biến ViTube thành một trình phát nhạc"`).
+  - `external_download_provider_summary` (values-vi): đổi `"LibreTube"` -> `"ViTube"` (`"Điền id ứng dụng mà bạn muốn dùng để tải đoạn phim. Bỏ trống để dùng dịch vụ tải đoạn phim có sẵn của ViTube."`).
+  - Khóa mới đề xuất cho `description_layout.xml:26`: `sponsor_badge` -> EN `"Sponsor"`, VI `"Tài trợ"`.
+- Blocker: chưa có Android SDK/emulator trong workspace `D:\ViTube-antigravity` để biên dịch APK và kiểm thử hiển thị thực tế.
+- Bước tiếp theo / người nhận bàn giao: Codex hoặc Hoàng Việt kiểm tra tích hợp & build/test sáng/tối/font lớn trên thiết bị/emulator cùng baseline `VI-010`; ChatGPT duyệt tích hợp & xử lý danh sách chuỗi đề xuất nếu phù hợp.
+- Đồng bộ: COMMITTED (chuẩn bị push nhánh `ai/antigravity` lên `origin` theo phiếu giao việc `docs/AI_ASSIGNMENTS/ANTIGRAVITY.md`; không merge `master`).
