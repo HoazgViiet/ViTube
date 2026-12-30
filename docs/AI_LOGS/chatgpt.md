@@ -33,3 +33,10 @@ Nhánh làm việc: ai/chatgpt. Chỉ ChatGPT/điều phối viên cập nhật 
 - Bằng chứng: [commit e446095](https://github.com/HoazgViiet/ViTube/commit/e4460954f85969391da641027f8b1242374b5610).
 - Kiểm thử APK: NOT RUN; không sửa mã nguồn ứng dụng.
 - Bước tiếp theo: đợi Codex build xong và đồng bộ nhánh ai/codex; giao Antigravity review chỉ đọc nếu chủ dự án đồng ý.
+
+## 31/12/2026 (GMT+7) — VI-008
+- AI: ChatGPT; nhánh ai/chatgpt; base c50ba2152bee437b582a009f08c5e0b0cdaa89a3.
+- Trạng thái: IN_PROGRESS.
+- Yêu cầu: ảnh kiểm thử của chủ dự án cho thấy danh sách Cài đặt bị chồng hình; giao diện cần ưu tiên tiếng Việt.
+- Phạm vi dự kiến: BasePreferenceFragment.kt, activity_settings.xml, LocaleHelper.kt, LibreTubeApp.kt, PreferenceKeys.kt, GeneralSettings.kt, general_settings.xml và hai strings.xml (values, values-vi).
+- Không sửa bộ phát, package ID, dữ liệu tài khoản hay nhánh của AI khác. Chưa xác minh nguyên nhân GPU và chưa build bản sửa.
