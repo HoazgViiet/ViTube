@@ -12,6 +12,8 @@ import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.PreferenceHelper
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -33,13 +35,17 @@ class TrendsViewModel : ViewModel() {
         currentJob = viewModelScope.launch {
             try {
                 val region = PreferenceHelper.getTrendingRegion(context)
-                val response = withContext(Dispatchers.IO) {
-                    MediaServiceRepository.instance.getTrending(region, category)
-                }
+                val response = withTimeoutOrNull(20000L) {
+                    withContext(Dispatchers.IO) {
+                        MediaServiceRepository.instance.getTrending(region, category)
+                    }
+                }.orEmpty()
                 setStreamsForCategory(category, TrendingStreams(region, response))
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG(), e.stackTraceToString())
-                context.toastFromMainDispatcher(e.localizedMessage.orEmpty())
+                setStreamsForCategory(category, TrendingStreams("VN", emptyList()))
             }
         }
     }
