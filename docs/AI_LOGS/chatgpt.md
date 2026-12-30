@@ -1,0 +1,28 @@
+# Nhật ký ChatGPT
+
+Nhánh làm việc: ai/chatgpt. Chỉ ChatGPT/điều phối viên cập nhật file này. GitHub chỉ phản ánh các checkpoint đã đồng bộ.
+
+## 30–31/12/2026 (GMT+7) — VI-001
+- AI: ChatGPT
+- Trạng thái: DONE (mã nguồn); runtime là nhiệm vụ riêng VI-005.
+- Đã thực hiện: đổi tên/nhận diện ViTube, theme, icon và layout; 30 file.
+- Kiểm thử: kiểm tra cú pháp 24 XML, giữ ID layout, kiểm tra tương phản; chưa build APK tại môi trường chat, chưa chạy trên Android.
+- Bằng chứng: [b928f42](https://github.com/HoazgViiet/ViTube/commit/b928f428a1a77e6bd9a0469861f0c94c866ffa74).
+- Đồng bộ: MERGED (trên master).
+
+## 31/12/2026 (GMT+7) — VI-002
+- AI: ChatGPT
+- Trạng thái: IN_PROGRESS (đang chờ build).
+- Đã thực hiện: thêm workflow Build ViTube APK; bản debug và SHA-256 artifact.
+- Bằng chứng: [e76cbf2](https://github.com/HoazgViiet/ViTube/commit/e76cbf21fbe0a76500b7c8852e0a355ec7755f8b), [workflow run](https://github.com/HoazgViiet/ViTube/actions/runs/52797854565) đang queued tại thời điểm khởi tạo framework.
+- Test runtime: NOT RUN.
+- Bước tiếp theo: chờ GitHub, xác minh artifact trước khi báo tải.
+- Đồng bộ: MERGED (workflow trên master, không đồng nghĩa APK đã tạo).
+
+## 31/12/2026 (GMT+7) — VI-006
+- AI: ChatGPT
+- Trạng thái: REVIEW.
+- Phạm vi: AGENTS.md, TASKS.md, PROJECT_STATUS.md, README và tài liệu docs/.
+- Mục tiêu: hệ thống ghi nhận tiến độ/bàn giao 3 AI, không thay mã ứng dụng.
+- Giới hạn: chưa xác minh phiên Codex/Antigravity trên máy người dùng; không phải đánh dấu trạng thái tự động theo thời gian thực.
+- Bước tiếp theo: chủ dự án xác nhận quy tắc và mở các nhánh riêng sau phiên build đang chạy.

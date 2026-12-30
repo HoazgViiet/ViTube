@@ -1,5 +1,7 @@
 # ViTube
 
+**Phát triển ViTube (fork):** [Trung tâm tiến độ AI](PROJECT_STATUS.md) · [Bảng nhiệm vụ](TASKS.md) · [Quy tắc AI](AGENTS.md) · [Hướng dẫn phối hợp](docs/AI_WORKFLOW.md) · [Build APK](https://github.com/HoazgViiet/ViTube/actions/workflows/vitube-apk.yml).
+
 ViTube is a community fork of [LibreTube](https://github.com/libre-tube/LibreTube) with a distinct visual identity, a teal day/night theme, and a refreshed Android layout. The original project and its contributors are credited below. This fork is not an official YouTube or LibreTube release.
 
 The download links in the original project section below point to upstream LibreTube; ViTube builds, when available, are published on [this fork’s Releases page](https://github.com/HoazgViiet/ViTube/releases).
