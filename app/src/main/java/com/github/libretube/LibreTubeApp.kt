@@ -5,6 +5,7 @@ import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.work.ExistingPeriodicWorkPolicy
 import com.github.libretube.helpers.ImageHelper
+import com.github.libretube.helpers.LocaleHelper
 import com.github.libretube.helpers.NewPipeExtractorInstance
 import com.github.libretube.helpers.NotificationHelper
 import com.github.libretube.helpers.PreferenceHelper
@@ -17,15 +18,16 @@ class LibreTubeApp : Application() {
         instance = this
 
         /**
-         * Initialize the needed notification channels for DownloadService and BackgroundMode
-         */
-        initializeNotificationChannels()
-
-        /**
          * Initialize the [PreferenceHelper]
          */
         PreferenceHelper.initialize(applicationContext)
         PreferenceHelper.migrate()
+        LocaleHelper.initializeAppLocale(this)
+
+        /**
+         * Initialize notification channels after choosing the app language.
+         */
+        initializeNotificationChannels()
 
         /**
          * Set the api and the auth api url

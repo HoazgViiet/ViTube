@@ -36,7 +36,11 @@ Nhánh làm việc: ai/chatgpt. Chỉ ChatGPT/điều phối viên cập nhật 
 
 ## 31/12/2026 (GMT+7) — VI-008
 - AI: ChatGPT; nhánh ai/chatgpt; base c50ba2152bee437b582a009f08c5e0b0cdaa89a3.
-- Trạng thái: IN_PROGRESS.
+- Trạng thái: REVIEW (đã sửa mã; chờ build và nghiệm thu Android).
 - Yêu cầu: ảnh kiểm thử của chủ dự án cho thấy danh sách Cài đặt bị chồng hình; giao diện cần ưu tiên tiếng Việt.
 - Phạm vi dự kiến: BasePreferenceFragment.kt, activity_settings.xml, LocaleHelper.kt, LibreTubeApp.kt, PreferenceKeys.kt, GeneralSettings.kt, general_settings.xml và hai strings.xml (values, values-vi).
 - Không sửa bộ phát, package ID, dữ liệu tài khoản hay nhánh của AI khác. Chưa xác minh nguyên nhân GPU và chưa build bản sửa.
+- Đã thực hiện: nền đặc theo theme cho Cài đặt, tắt item animator riêng danh sách preference, tính padding hệ thống từ mốc ban đầu; ưu tiên tiếng Việt một lần trên Android 26–32 và 33+, không ghi đè ngôn ngữ đã chọn sau đó; sửa cách hiển thị ngôn ngữ hiện tại và bản dịch thông báo lỗi, chỉnh một số nhãn tiếng Việt.
+- Kiểm tra tĩnh: Python ElementTree kiểm tra 4 XML hợp lệ, không trùng khóa; đối chiếu 554/554 khóa cần dịch của values/strings.xml với values-vi/strings.xml (8 khóa nhận diện/kỹ thuật không dịch). Chưa có Android SDK tại môi trường chat; assembleDebug và kiểm thử runtime NOT RUN.
+- Bàn giao Codex: fetch ai/chatgpt, build debug từ commit này bằng JDK/SDK đã cài; không ghi đè thay đổi local; kiểm tra cả cài mới và cập nhật APK, ngôn ngữ mặc định/đổi ngôn ngữ, Cài đặt sáng/tối, cuộn, mở nhiều submenu, trở về từ video đang phát; báo lỗi kèm Android version, thiết bị/emulator, logcat nếu còn. Antigravity review độc lập khi chủ dự án giao.
+- Lưu ý: chưa xác nhận nguyên nhân chồng hình (có thể liên quan renderer GPU); không thay đổi renderer toàn ứng dụng. Tiêu đề video và dữ liệu trả về từ máy chủ không thuộc bộ dịch UI. Chưa merge master.

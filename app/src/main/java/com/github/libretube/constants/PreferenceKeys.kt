@@ -11,6 +11,8 @@ object PreferenceKeys {
 
     // General
     const val LANGUAGE = "language"
+    const val VITUBE_LOCALE_INITIALIZED = "vitube_locale_initialized"
+    const val PLATFORM_LOCALE_INITIALIZED = "vitube_platform_locale_initialized"
     const val REGION = "region"
     const val TRENDING_CATEGORY = "trending_category"
     const val ORIENTATION = "orientation"

@@ -14,6 +14,7 @@ import com.github.libretube.R
 import com.github.libretube.databinding.DialogTextPreferenceBinding
 import com.github.libretube.ui.extensions.onSystemInsets
 import com.github.libretube.ui.preferences.EditNumberPreference
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
@@ -28,9 +29,17 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        // add bottom padding to the list, to ensure that the last item is not overlapped by the system bars
+        // Always paint an opaque surface behind preference rows, including during transitions.
+        val surface = MaterialColors.getColor(listView, com.google.android.material.R.attr.colorSurface)
+        view.setBackgroundColor(surface)
+        listView.setBackgroundColor(surface)
+        // Avoid transient overlap of recycled preference rows while they are being updated.
+        listView.itemAnimator = null
+
+        // Insets may be dispatched repeatedly. Keep the original padding as the baseline.
+        val initialBottomPadding = listView.paddingBottom
         listView.onSystemInsets { v, systemInsets ->
-            v.updatePadding(bottom = v.paddingBottom + systemInsets.bottom)
+            v.updatePadding(bottom = initialBottomPadding + systemInsets.bottom)
         }
     }
 

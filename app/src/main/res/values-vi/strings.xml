@@ -2,7 +2,7 @@
 <resources>
     <string name="vitube_origin">Phát triển từ LibreTube · GPL-3.0</string>
     <string name="startpage">Trang chủ</string>
-    <string name="subscriptions">Danh sách đăng ký</string>
+    <string name="subscriptions">Kênh đăng ký</string>
     <string name="library">Thư viện</string>
     <string name="yes">Có</string>
     <string name="search_hint">Tìm kiếm</string>
@@ -76,7 +76,7 @@
     <string name="sponsorblock_notifications">Thông báo</string>
     <string name="update_available">Đã có bản cập nhật</string>
     <string name="downloads">Tải xuống</string>
-    <string name="appearance">Vẻ ngoài</string>
+    <string name="appearance">Giao diện</string>
     <string name="playback_speed">Tốc độ phát</string>
     <string name="advanced">Nâng cao</string>
     <string name="player">Trình phát</string>
@@ -143,7 +143,7 @@
     <string name="no_audio">Không có âm thanh</string>
     <string name="no_video">Không có đoạn phim</string>
     <string name="audio">Chỉ âm thanh</string>
-    <string name="video">Đoạn phim</string>
+    <string name="video">Video</string>
     <string name="downloading">Đang tải xuống…</string>
     <string name="player_autoplay">Tự động phát</string>
     <string name="instance_frontend_url">Đường dẫn đến máy chủ trực quan (không bắt buộc)</string>
@@ -204,7 +204,7 @@
     <string name="system_caption_style">Kiểu phụ đề hệ thống</string>
     <string name="captions">Phụ đề</string>
     <string name="none">Không</string>
-    <string name="general">Tổng quan</string>
+    <string name="general">Cài đặt chung</string>
     <string name="caption_settings">Phụ đề</string>
     <string name="playerAudioQuality">Chất lượng âm thanh</string>
     <string name="worst_quality">Dở nhất</string>
@@ -269,7 +269,7 @@
     <string name="auto_quality">Tự động</string>
     <string name="trends">Xu hướng</string>
     <string name="featured">Nội dung mới nhất</string>
-    <string name="trending">Xu hướng hiện tại</string>
+    <string name="trending">Xu hướng</string>
     <string name="bookmarks">Dấu trang</string>
     <string name="clear_bookmarks">Dọn dẹp dấu trang</string>
     <string name="local_playlists">Danh sách phát cục bộ</string>
@@ -559,4 +559,5 @@
     <string name="channel_sort_latest">Mới nhất</string>
     <string name="channel_sort_popular">Nổi bật</string>
     <string name="channel_sort_oldest">Cũ nhất</string>
+    <string name="app_language_open_failed">Không thể mở cài đặt ngôn ngữ ứng dụng.</string>
 </resources>
