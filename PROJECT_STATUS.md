@@ -1,6 +1,6 @@
 # ViTube — Trung tâm tiến độ AI
 
-> Bản ghi khởi tạo ngày 31/12/2026 (GMT+7). Đây không phải dashboard thời gian thực. Các AI trao đổi qua GitHub bằng commit, nhật ký, pull request và bằng chứng build. Công việc local chưa đồng bộ thì người khác không thể thấy.
+> Bản ghi cập nhật ngày 31/12/2026 (GMT+7). Đây không phải dashboard thời gian thực. Các AI trao đổi qua GitHub bằng commit, nhật ký, pull request và bằng chứng build. Công việc local chưa đồng bộ thì người khác không thể thấy.
 
 ## Mở nhanh
 - [Bảng nhiệm vụ](TASKS.md)
@@ -18,9 +18,9 @@
 
 ## Trạng thái đã biết
 - ViTube đã có thay đổi nhận diện trên master (30 file, commit b928f42); chưa có bằng chứng kiểm thử Android runtime.
-- Workflow APK đã có trên master (commit e76cbf2), bản build đầu đang queued ở lần kiểm tra khởi tạo framework. Không coi APK là sẵn sàng trước khi kiểm tra artifact.
-- Người dùng báo Codex trên Windows đang xử lý việc thiếu JDK/SDK. ChatGPT không truy cập được trạng thái máy Windows trực tiếp.
-- Chưa có công việc Antigravity đã thực hiện được xác minh.
+- Workflow APK đã có trên master (commit e76cbf2), bản build đầu vẫn queued tại lần kiểm tra này. Không coi APK là sẵn sàng trước khi kiểm tra artifact.
+- Người dùng báo Codex trên Windows đã cài các gói Android SDK cần thiết và đang chuẩn bị chạy assembleDebug. Chưa xác minh build thành công; nhánh ai/codex chưa có nhật ký mới. ChatGPT không truy cập trực tiếp máy Windows.
+- Antigravity đã đọc Framework, kiểm tra tiến độ ba AI và push nhật ký nối tiếp lên nhánh riêng ([commit e446095](https://github.com/HoazgViiet/ViTube/commit/e4460954f85969391da641027f8b1242374b5610)). ChatGPT đã đọc lại nhật ký và xác minh diff chỉ sửa file nhật ký. VI-007 hoàn thành; VI-004 vẫn chờ giao nhiệm vụ.
 
 ## Cách cập nhật
 1. Mở ba nhật ký theo các link phía trên và kiểm tra thời điểm/commit cuối.
