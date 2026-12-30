@@ -1,0 +1,58 @@
+name: Build ViTube APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'app/**'
+      - 'baselineprofile/**'
+      - 'gradle/**'
+      - 'gradlew'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - '.github/workflows/vitube-apk.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vitube-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build installable debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: gradle/actions/wrapper-validation@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Compile ViTube
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Prepare APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/ViTube.apk
+          (cd dist && sha256sum ViTube.apk > ViTube.apk.sha256)
+
+      - name: Upload ViTube APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: ViTube-APK
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
