@@ -50,45 +50,21 @@ class TrendsFragment : Fragment(R.layout.fragment_trends) {
             tab.text = getString(category.titleRes)
         }.attach()
 
-        val initialCategory = PreferenceHelper.getString(
-            PreferenceKeys.TRENDING_CATEGORY,
-            TrendingCategory.GAMING.name
-        ).let { TrendingCategory.valueOf(it) }
+        val initialCategory = categories.firstOrNull {
+            it.name == PreferenceHelper.getString(PreferenceKeys.TRENDING_CATEGORY, TrendingCategory.MUSIC.name)
+        } ?: categories.first()
 
         val initialTabIndex = categories.indexOf(initialCategory)
         val initialTab = binding.tabLayout.getTabAt(initialTabIndex)
         binding.tabLayout.selectTab(initialTab)
         binding.pager.setCurrentItem(initialTabIndex, false)
 
-        binding.trendingRegion.setOnClickListener {
-            showChangeRegionDialog(requireContext()) {
-                adapter.getFragmentAt(binding.pager.currentItem)?.also {
-                    it.refreshTrending()
-                }
-            }
-        }
+        binding.trendingRegion.isGone = true
     }
 
     companion object {
         fun showChangeRegionDialog(context: Context, onPositiveButtonClick: () -> Unit) {
-            val currentRegionPref = PreferenceHelper.getTrendingRegion(context)
-
-            val countries = LocaleHelper.getAvailableCountries()
-            var selected = countries.indexOfFirst { it.code == currentRegionPref }
-            MaterialAlertDialogBuilder(context)
-                .setTitle(R.string.region)
-                .setSingleChoiceItems(
-                    countries.map { it.name }.toTypedArray(),
-                    selected
-                ) { _, checked ->
-                    selected = checked
-                }
-                .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.okay) { _, _ ->
-                    PreferenceHelper.putString(PreferenceKeys.REGION, countries[selected].code)
-                    onPositiveButtonClick()
-                }
-                .show()
+            onPositiveButtonClick()
         }
     }
 }
@@ -151,15 +127,9 @@ class TrendsContentFragment : DynamicLayoutManagerFragment(R.layout.fragment_tre
             if (videos.streams.isEmpty() && (videos.region == trendingRegion)) {
                 Snackbar.make(
                     requireParentFragment().requireView(),
-                    R.string.change_region,
-                    Snackbar.LENGTH_LONG
-                )
-                    .setAction(R.string.change) {
-                        TrendsFragment.showChangeRegionDialog(requireContext()) {
-                            refreshTrending()
-                        }
-                    }
-                    .show()
+                    "Không có nội dung hoặc chưa thể tải dữ liệu tại Việt Nam.",
+                    Snackbar.LENGTH_INDEFINITE
+                ).setAction(R.string.retry) { refreshTrending() }.show()
             }
         }
 
