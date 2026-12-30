@@ -273,7 +273,7 @@ class NewPipeMediaServiceRepository : MediaServiceRepository {
     }
 
     override fun getTrendingCategories(): List<TrendingCategory> =
-        trendingCategories.keys.toList()
+        listOf(TrendingCategory.MUSIC, TrendingCategory.LIVE)
 
     override suspend fun getTrending(region: String, category: TrendingCategory): List<StreamItem> {
         val kioskList = NewPipeExtractorInstance.extractor.kioskList
