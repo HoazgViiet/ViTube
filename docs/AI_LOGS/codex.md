@@ -67,3 +67,27 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - File thay đổi: chỉ docs/AI_LOGS/codex.md; mã nguồn không đổi.
 - Blocker / bước tiếp theo: cần baseline APK chạy được, thiết bị/emulator và logcat đã che định danh cho một live lỗi cùng một video thường đối chứng; sau đó phân loại extraction/network/manifest/decoder trước khi sửa.
 - Đồng bộ: PUSHED — nội dung VI-011 đã được đẩy cùng commit b72a59713 trên ai/codex.
+
+## 2026-12-31 01:29 (GMT+7) — VI-010 (baseline build/test hoàn tất)
+- AI: Codex
+- Trạng thái: REVIEW
+- Nhánh / base SHA: source baseline `d43e17e7b87b628ea0b0402690b903fc9ceba59b` (VI-008 + VI-009); log trên `ai/codex`.
+- Phạm vi: chỉ build/test trong worktree baseline riêng; cập nhật docs/AI_LOGS/codex.md. Không sửa source.
+- Đã thực hiện: rà cả thư mục ẩn và tool download trong D:\ViTube-master; tìm thấy JDK Microsoft OpenJDK 17.0.10 (JAVA_HOME tồn tại ở user env nhưng process chưa nhận), Android SDK 36 và adb đã có. Cấu hình user env JAVA_HOME, ANDROID_HOME, ANDROID_SDK_ROOT và PATH; dùng Gradle home riêng dưới .gradle workspace vì cache gốc đang bị khóa.
+- Kiểm thử: PASS — `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug`; BUILD SUCCESSFUL, 58 task. Unit test: 11 tests, 0 failures, 0 errors, 0 skipped. Có warning deprecated AGP/Kotlin và cảnh báo Room index, không làm fail build.
+- APK: PASS — debug APK từ commit nguồn d43e17e7, 21,469,471 byte; SHA-256 `7130C16970F9F401376D92E7C37B3548775BDD790B3ACA7FEEBB51F8FA880295`. Đã chép ngoài repo thành `D:\ViTube-master\ViTube-2.0-test.apk`; hash bản chép khớp. APK cũ `ViTube.apk` không bị ghi đè và không đưa lên GitHub.
+- Runtime: NOT RUN — `adb devices -l` chỉ thấy `emulator-5554` ở trạng thái offline; không có emulator binary/AVD khả dụng.
+- File mã nguồn thay đổi: không có. File nhật ký thay đổi: docs/AI_LOGS/codex.md.
+- Điều chỉnh ghi nhận trước đó: blocker “không tìm thấy toolchain” đã được giải quyết sau khi kiểm tra kỹ các thư mục ẩn và user environment; các lần Gradle ban đầu vấp quyền cache, đã dùng Gradle home riêng trong workspace.
+- Bước tiếp theo: Hoàng Việt/điều phối viên review VI-010; chạy smoke test trên thiết bị/emulator khi có thiết bị online.
+- Đồng bộ: LOCAL ONLY (chờ commit/push nhật ký riêng).
+
+## 2026-12-31 01:29 (GMT+7) — VI-011 (cập nhật blocker runtime)
+- AI: Codex
+- Trạng thái: BLOCKED (chưa tái hiện lỗi live)
+- Nhánh / base SHA: worktree baseline `d43e17e7b87b628ea0b0402690b903fc9ceba59b`.
+- Đã thực hiện: hoàn tất baseline build/test; giữ nguyên kết quả triage tĩnh đã ghi ở checkpoint trước.
+- Kiểm thử: NOT RUN — không có thiết bị/emulator online hoặc logcat của live lỗi và video thường đối chứng.
+- File mã nguồn thay đổi: không có.
+- Bước tiếp theo / người nhận: cần thiết bị Android online và logcat đã che định danh (hoặc xác nhận emulator khả dụng); sau đó phân loại extraction/network/manifest/decoder trước khi sửa player.
+- Đồng bộ: LOCAL ONLY (chờ commit/push nhật ký riêng).
