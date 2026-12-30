@@ -58,6 +58,8 @@ Nhánh làm việc: ai/chatgpt. Chỉ ChatGPT/điều phối viên cập nhật 
 - Handoff: Codex build từ commit VI-009, test VI-008 và VI-009 trước khi thay code player; Antigravity review UI song song nhưng không chỉnh file đang thuộc ChatGPT/Codex. Không merge master, không sửa nhánh AI khác.
 
 ## 31/12/2026 (GMT+7) — VI-017 (logo ViTube do chủ dự án cung cấp)
-- Trạng thái: IN_PROGRESS; nhánh ai/chatgpt; base d43e17e7b87b628ea0b0402690b903fc9ceba59b.
+- Trạng thái: REVIEW (tài nguyên đã cập nhật, chưa build Android); nhánh ai/chatgpt; base d43e17e7b87b628ea0b0402690b903fc9ceba59b.
 - Phạm vi: assets/branding/vitube-logo-original.webp, drawable-nodpi logo, drawable foreground/monochrome (main + debug), mipmap mặc định/round (main + debug), màu nền launcher và SplashScreenTheme. Không sửa layout Home/Library, trình phát, package ID, lựa chọn icon khác, theme toàn app hoặc nhật ký của AI khác.
 - Yêu cầu: dùng ảnh logo đỏ-cam trên nền tối chủ dự án gửi. Giữ file nguồn, tạo biến thể kỹ thuật đúng vùng an toàn Android; không tự đổi màu giao diện. Kiểm thử Android chưa chạy.
+- Đã thực hiện: giữ hình gốc 2048×2048, tạo adaptive foreground 432×432 căn vùng an toàn, monochrome cho themed icons; icon mặc định/round ở 5 mật độ cho main/debug, đổi màu nền launcher và splash sang #0F1420. Biểu tượng thay thế/nhận diện màu toàn ứng dụng không thay đổi.
+- Kiểm tra: xem preview raster dạng vuông/tròn và đơn sắc; kiểm tra dimensions/alpha và XML. Build và runtime NOT RUN. Bàn giao Codex: giữ build VI-010 đang chạy, lần build tiếp theo fetch commit VI-017; kiểm thử cả cài mới/cập nhật, icon Android launcher, themed icon và splash. Antigravity giữ logo mới, không chỉnh file nhận diện này trong VI-013. Chưa merge master.
