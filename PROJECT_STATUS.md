@@ -24,8 +24,9 @@
 - VI-008: nền danh sách Cài đặt, insets, ưu tiên tiếng Việt; cần xác nhận runtime.
 - VI-009: công tắc ẩn Shorts trong Home/Xu hướng/Kênh đăng ký/Tìm kiếm và lời chào local-first không cần tài khoản. Kiểm tra tĩnh 3 XML, 556/556 khóa dịch; 2 unit test đã viết chưa chạy.
 - Workflow APK #52797854565 đã kết thúc cancelled; không có bằng chứng artifact của run đó. Codex đã xác nhận APK cũ tồn tại trên máy Windows bằng kích thước/hash ([nhật ký Codex](https://github.com/HoazgViiet/ViTube/blob/ai/codex/docs/AI_LOGS/codex.md)); commit build và runtime chưa xác minh. VI-003 REVIEW.
-- Codex đã được giao VI-010 (baseline build/test) rồi VI-011 (livestream), VI-012 (player), VI-014 (local data). Tình trạng thực thi mới **chưa xác minh**; không tự coi đã bắt đầu.
+- Codex đã ghi checkpoint VI-010 lên GitHub ([8851c6f](https://github.com/HoazgViiet/ViTube/commit/8851c6fc6a2f975b78737c555f02af74ff8cee75)): đang dò lại JDK/SDK, Gradle và runtime chưa chạy tại thời điểm checkpoint. VI-011/012/014 vẫn chờ baseline.
 - Antigravity đã được giao VI-004 (review độc lập) rồi VI-013 (UI layout). Tình trạng thực thi mới **chưa xác minh**.
+- VI-017: logo đỏ-cam do chủ dự án cung cấp đã áp dụng vào launcher/splash trên [ai/chatgpt — 0196e3cf](https://github.com/HoazgViiet/ViTube/commit/0196e3cf9fe7755f865442268a598f9b0977649a); nguồn ảnh giữ nguyên, bản adaptive/round/monochrome và main/debug đã chuẩn bị; chưa build. Codex không dừng build VI-010 đang chạy; lần build kế tiếp dùng VI-017. Antigravity giữ logo, không đổi palette chung khi chưa được yêu cầu.
 - VI-016: chỉ tích hợp khi người dùng duyệt sau build/test. Không thay đổi nhánh ai/codex/ai/antigravity thay mặt họ.
 - Repo fork hiện tắt Issues; dùng tài liệu nhiệm vụ và nhật ký nhánh là cơ chế chính, không tuyên bố theo dõi thời gian thực.
 

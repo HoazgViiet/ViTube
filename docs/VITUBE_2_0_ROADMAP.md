@@ -20,10 +20,12 @@ Ngày khởi động: 31/12/2026 (GMT+7). Chủ dự án: Hoàng Việt. Nền t
 | P1 | UI riêng & dễ dùng | Review rồi thay đổi theo từng màn hình | VI-004, VI-013 |
 | P1 | Local-first | Repository cục bộ mặc định có sẵn; cần kiểm thử lưu và import/export | VI-014 |
 | P2 | Ẩn Shorts các khu vực còn lại, tùy chỉnh | Đề xuất sau test VI-009 | VI-015 |
+| P1 | Logo chính thức do chủ dự án gửi | Tài nguyên launcher/splash đã commit, chờ build | VI-017 |
 | Release | Tích hợp & APK | Chỉ làm khi đủ bằng chứng/duyệt | VI-016 |
 
 ## Bản baseline và giao việc
 - Baseline mã nguồn cho vòng kiểm thử đầu: [d43e17e7](https://github.com/HoazgViiet/ViTube/commit/d43e17e7b87b628ea0b0402690b903fc9ceba59b) trên `ai/chatgpt`, gồm VI-008 và VI-009. Nhánh master giữ tài liệu điều phối; bản code chưa merge.
+- Bản bổ sung logo VI-017: [0196e3cf](https://github.com/HoazgViiet/ViTube/commit/0196e3cf9fe7755f865442268a598f9b0977649a) trên nhánh ai/chatgpt; không đổi baseline VI-010 đang kiểm thử giữa chừng, lần build sau nhận VI-017. Giữ palette teal của giao diện trừ khi chủ dự án yêu cầu thay.
 - [Phiếu Codex](AI_ASSIGNMENTS/CODEX.md): VI-010 → VI-011 → VI-012; VI-014 sau baseline.
 - [Phiếu Antigravity](AI_ASSIGNMENTS/ANTIGRAVITY.md): VI-004 đọc/review → VI-013 triển khai UI.
 - [Bảng nhiệm vụ](../TASKS.md) và [Trung tâm tiến độ](../PROJECT_STATUS.md) là nguồn chung; từng AI ghi nhật ký riêng và pull/fetch an toàn. Không tự merge master hay branch của nhau.

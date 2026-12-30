@@ -14,3 +14,6 @@
 - Đề xuất chuỗi tiếng Việt còn thiếu bằng danh sách key/text cho ChatGPT thay vì cùng sửa strings. Với màn chồng hình sau bản sửa VI-008, cung cấp bằng chứng và hướng xử lý để ChatGPT/Codex điều phối.
 - Kiểm tra render sáng/tối, text scale lớn, landscape, navigation, cuộn và quay lại từ video; kèm ảnh nếu có. Tránh animation gây giật, chữ đè nhau và thêm copy không cần thiết.
 - Nhật ký riêng `docs/AI_LOGS/antigravity.md`: ghi base, scope, file, test thật, screenshot/link nếu có, blocker, trạng thái REVIEW. Push nhánh riêng được giao; không merge master.
+
+## Bổ sung VI-017 — logo do chủ dự án chọn
+- Logo đỏ-cam nền tối ở commit [0196e3cf9fe7755f865442268a598f9b0977649a](https://github.com/HoazgViiet/ViTube/commit/0196e3cf9fe7755f865442268a598f9b0977649a); giữ icon nguồn/hình dạng/màu, không tự vẽ lại hay sửa drawable, mipmap và SplashScreenTheme do ChatGPT sở hữu. Giữ palette teal UI hiện hành cho tới khi có yêu cầu đổi màu rộng hơn. Khi có APK logo mới, review icon/splash; không đổi code player hoặc ghi đè baseline đang build.

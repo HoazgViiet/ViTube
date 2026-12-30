@@ -20,3 +20,7 @@ Chỉ bắt đầu sau khi baseline build, hoặc ghi rõ blocker. Tạo nhánh 
 - VI-012 sau VI-011: kiểm thử trước khi bổ sung PiP, phát nền, gesture, 4K theo decoder/nguồn, chất lượng mạng, audio-only, tua, lặp, phụ đề, SponsorBlock; chỉ sửa lỗi có bằng chứng. Không viết lại các tính năng đã có.
 - VI-014: không Google, cài mới và update giữ data; kiểm thử đăng ký kênh, lịch sử, playlist, import/export file. Không ép tạo account, không đổi dữ liệu cũ.
 - Bàn giao: nhật ký `docs/AI_LOGS/codex.md`, commit cụ thể, diff stat, test PASS/FAIL/NOT RUN, tên APK/hash (không public APK/debug key). Hoàng Việt duyệt tích hợp.
+
+## Bổ sung VI-017 — logo do chủ dự án chọn
+- Commit logo mới: [0196e3cf9fe7755f865442268a598f9b0977649a](https://github.com/HoazgViiet/ViTube/commit/0196e3cf9fe7755f865442268a598f9b0977649a) chứa VI-008/009/017; không dừng build baseline cũ nếu đã bắt đầu. Sau VI-010, fetch và dùng bổ sung này ở lần build kế tiếp; nếu có thay đổi riêng đang chạy, không ghi đè, báo diff cho điều phối viên.
+- Kiểm thử icon mặc định ở launcher (tròn/bo góc), themed icon, splash và header Welcome/About; bản debug cũng phải có logo đỏ-cam mới. Nếu đang dùng icon thay thế cũ, chọn icon mặc định để kiểm tra. Không thay package ID, signing hay palette toàn giao diện.
