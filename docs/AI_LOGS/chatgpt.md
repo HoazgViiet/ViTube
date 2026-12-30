@@ -46,8 +46,13 @@ Nhánh làm việc: ai/chatgpt. Chỉ ChatGPT/điều phối viên cập nhật 
 - Lưu ý: chưa xác nhận nguyên nhân chồng hình (có thể liên quan renderer GPU); không thay đổi renderer toàn ứng dụng. Tiêu đề video và dữ liệu trả về từ máy chủ không thuộc bộ dịch UI. Chưa merge master.
 
 ## 31/12/2026 (GMT+7) — VI-009 (khởi động ViTube 2.0)
-- Trạng thái: IN_PROGRESS; nhánh ai/chatgpt; base d6dda218a922030d068711c784af774cc71212fd.
+- Trạng thái: REVIEW (mã nguồn; chờ build/test Android); nhánh ai/chatgpt; base d6dda218a922030d068711c784af774cc71212fd.
 - Người dùng đã giao triển khai ViTube 2.0, ưu tiên sử dụng không tài khoản Google; phân việc Codex và Antigravity.
-- Phạm vi của ChatGPT: PreferenceKeys.kt, GeneralSettings.kt, general_settings.xml, strings.xml (EN/VI), helper DiscoveryFilter mới, DatabaseHelper.kt, HomeViewModel.kt, TrendsViewModel.kt, SearchPagingSource.kt, kiểm thử DiscoveryFilterTest.kt. Không sửa code player, service, layout màn hình chính; không sửa nhật ký/nhánh của AI khác.
+- Phạm vi của ChatGPT: PreferenceKeys.kt, GeneralSettings.kt, general_settings.xml, strings.xml (EN/VI), helper DiscoveryFilter mới, DatabaseHelper.kt, HomeViewModel.kt, TrendsViewModel.kt, SearchResultViewModel.kt (dùng PagingData.filter để giữ phân trang), kiểm thử DiscoveryFilterTest.kt. Không sửa code player, service, layout màn hình chính; không sửa nhật ký/nhánh của AI khác.
 - Mục tiêu: công tắc ẩn Shorts khỏi danh sách khám phá (Trang chủ, Xu hướng, Kênh đăng ký, tìm kiếm), giữ mục đã lưu, link mở trực tiếp và video thường/livestream; chỉ dựa trên metadata Shorts xác nhận, không đoán từ độ dài. Mặc định tắt để giữ hành vi cũ. Làm rõ lưu trữ cục bộ không cần đăng nhập, giữ lựa chọn sync cũ không bắt buộc.
 - Kiểm thử Android: NOT RUN; build/QA do Codex thực hiện sau khi nhận bàn giao.
+
+- Đã thực hiện: công tắc Cài đặt chung > Ẩn Shorts khỏi mục khám phá, mặc định tắt; lọc Shorts được đánh dấu trong Home/Xu hướng/Kênh đăng ký/Tìm kiếm, không đụng dữ liệu hay chặn phát link trực tiếp. Lời chào và mô tả NONE đã ghi rõ không cần tài khoản; nền LocalUserDataRepository mặc định có sẵn, không thay đổi dữ liệu/sync đã chọn.
+- Kiểm tra tĩnh: 3 XML parse hợp lệ, 556/556 khóa cần dịch EN/VI không thiếu, không trùng tên. Thêm 2 JUnit tests (6 assertion) cho logic giữ/lọc Shorts, **chưa chạy** do môi trường chat không có Android SDK/Kotlin compiler. Không khẳng định đã build/runtime.
+- Giới hạn rõ: không ẩn tab Shorts riêng của kênh, Shorts trong video liên quan hay video đã lưu/lịch sử; metadata không đánh dấu Shorts vẫn hiện, không tước quyền người dùng. Khởi động lại để áp dụng; cần Codex kiểm thử phân trang và trạng thái cache. Mặc định không đổi các lựa chọn cũ.
+- Handoff: Codex build từ commit VI-009, test VI-008 và VI-009 trước khi thay code player; Antigravity review UI song song nhưng không chỉnh file đang thuộc ChatGPT/Codex. Không merge master, không sửa nhánh AI khác.

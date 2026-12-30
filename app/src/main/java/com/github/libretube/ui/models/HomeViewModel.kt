@@ -16,6 +16,7 @@ import com.github.libretube.db.obj.PlaylistBookmark
 import com.github.libretube.enums.WatchHistoryStatus
 import com.github.libretube.extensions.runSafely
 import com.github.libretube.extensions.updateIfChanged
+import com.github.libretube.helpers.DiscoveryFilter
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.repo.FeedRefresh
@@ -93,10 +94,13 @@ class HomeViewModel : ViewModel() {
 
         runSafely(
             onSuccess = { videos ->
+                val hideShorts = DiscoveryFilter.hideShorts
                 trending.updateIfChanged(
                     Pair(
                         category,
-                        TrendsViewModel.TrendingStreams(region, videos)
+                        TrendsViewModel.TrendingStreams(
+                            region, videos.filter { DiscoveryFilter.allows(it.isShort, hideShorts) }
+                        )
                     )
                 )
             },

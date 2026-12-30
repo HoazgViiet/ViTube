@@ -11,6 +11,7 @@ import com.github.libretube.api.TrendingCategory
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.toastFromMainDispatcher
+import com.github.libretube.helpers.DiscoveryFilter
 import com.github.libretube.helpers.PreferenceHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -45,10 +46,14 @@ class TrendsViewModel : ViewModel() {
     }
 
     fun setStreamsForCategory(category: TrendingCategory, streams: TrendingStreams) {
+        val hideShorts = DiscoveryFilter.hideShorts
+        val filtered = streams.copy(
+            streams = streams.streams.filter { DiscoveryFilter.allows(it.isShort, hideShorts) }
+        )
         val newState = trendingVideos.value.orEmpty()
             .toMutableMap()
             .apply {
-                put(category, streams)
+                put(category, filtered)
             }
         trendingVideos.postValue(newState)
     }

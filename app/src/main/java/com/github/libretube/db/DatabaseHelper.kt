@@ -5,6 +5,7 @@ import com.github.libretube.db.DatabaseHolder.Database
 import com.github.libretube.db.obj.SearchHistoryItem
 import com.github.libretube.enums.ContentFilter
 import com.github.libretube.extensions.toID
+import com.github.libretube.helpers.DiscoveryFilter
 import com.github.libretube.repo.LocalUserDataRepository.Companion.ABSOLUTE_WATCHED_THRESHOLD
 import com.github.libretube.repo.LocalUserDataRepository.Companion.RELATIVE_WATCHED_THRESHOLD
 import com.github.libretube.repo.UserDataRepositoryHelper
@@ -52,7 +53,9 @@ object DatabaseHelper {
         hideWatched: Boolean,
         showUpcoming: Boolean
     ): List<StreamItem> {
+        val hideShorts = DiscoveryFilter.hideShorts
         val streamItems = streams.filter {
+            if (!DiscoveryFilter.allows(it.isShort, hideShorts)) return@filter false
             if (!showUpcoming && it.isUpcoming) return@filter false
 
             val isVideo = !it.isShort && !it.isLive

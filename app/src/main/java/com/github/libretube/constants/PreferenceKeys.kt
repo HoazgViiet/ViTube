@@ -96,6 +96,7 @@ object PreferenceKeys {
     const val HIDE_WATCHED_FROM_FEED = "hide_watched_from_feed"
     const val SHOW_UPCOMING_IN_FEED = "show_upcoming_in_feed"
     const val SELECTED_FEED_FILTERS = "filter_feed"
+    const val HIDE_DISCOVERY_SHORTS = "hide_discovery_shorts"
     const val FEED_SORT_ORDER = "sort_oder_feed"
     const val LAST_LOCAL_FEED_REFRESH_TIMESTAMP_MILLIS = "last_feed_refresh_timestamp_millis"
 

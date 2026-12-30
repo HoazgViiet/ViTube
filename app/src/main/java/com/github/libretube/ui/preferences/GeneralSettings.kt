@@ -69,6 +69,12 @@ class GeneralSettings : BasePreferenceFragment() {
             }
         }
 
+        findPreference<Preference>(PreferenceKeys.HIDE_DISCOVERY_SHORTS)
+            ?.setOnPreferenceChangeListener { _, _ ->
+                RequireRestartDialog().show(childFragmentManager, RequireRestartDialog::class.java.name)
+                true
+            }
+
         val autoRotation = findPreference<ListPreference>(PreferenceKeys.ORIENTATION)
         autoRotation?.setOnPreferenceChangeListener { _, _ ->
             RequireRestartDialog().show(childFragmentManager, RequireRestartDialog::class.java.name)

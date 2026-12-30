@@ -536,7 +536,7 @@
     <string name="comment_verified">Đã xác thực</string>
     <string name="comment_pinned">Đã ghim</string>
     <string name="courses">Các khoá học</string>
-    <string name="welcome">Chào mừng đến với LibreTube! Để bắt đầu, vui lòng chọn một chế độ đồng bộ bên dưới để quyết định xem sẽ đồng bộ dữ liệu sử dụng của bạn trên khắp các thiết bị khác nhau như thế nào.</string>
+    <string name="welcome">Chào mừng đến với ViTube! Bạn không cần tài khoản. Hãy lưu kênh đăng ký và lịch sử ngay trên thiết bị, hoặc chọn dịch vụ đồng bộ nếu muốn.</string>
     <string name="choose_instance">Vui lòng chọn một máy chủ trước!</string>
     <string name="choose_instance_long">Vui lòng chọn một máy chủ Piped bên dưới để sử dụng. Máy chủ Piped sẽ đóng vai trò như bên trung gian giữa bạn và YouTube. Những máy chủ này có vị trí vật lý ở nhiều nơi khác nhau - được biểu thị bởi cờ quốc gia của chúng. Máy chủ có vị trí gần với bạn sẽ có khả năng truyền tải nhanh hơn. Bạn cũng có thể thay đổi cài đặt này bất cứ khi nào bạn muốn.</string>
     <string name="load_data_from">Tải dữ liệu YouTube từ</string>
@@ -550,7 +550,7 @@
     <string name="exporting">Trong quá trình trích xuất…</string>
     <string name="account">Tài khoản</string>
     <string name="missing_auth_falling_back">Chưa đăng nhập. Đồng bộ dữ liệu đang tắt.</string>
-    <string name="sync_type_summary_none">Lưu ngoại tuyến tất cả dữ liệu sử dụng ngay trong ứng dụng. Nghĩa là bạn không thể đồng bộ dữ liệu giữa các thiếy bị của bạn, nhưng có thể là lựa chọn hợp lý nếu bạn không dùng nhiều thiết bị hoặc không quan tâm về việc đồng bộ giữa các thiết bị.</string>
+    <string name="sync_type_summary_none">Sử dụng ViTube không cần tài khoản. Kênh đăng ký, danh sách phát và lịch sử được lưu trên thiết bị; không bật đồng bộ giữa các thiết bị.</string>
     <string name="sync_type_summary_libretube">Lưu dữ liệu các danh sách phát và danh sách đăng ký trên máy chủ đồng bộ của LibreTube (%1$s). Việc này cho phép bạn đăng nhập vào tài khoản của mình trên bất kỳ thiết bị nào để truy cập danh sách đăng ký và danh sách phát đã lưu. Khuyến cáo về vấn đề quyền riêng tư: Dữ liệu sử dụng tuy sẽ được bí danh hoá bên phía máy chủ, nhưng sẽ không được mã hoá đầu cuối. Nếu muốn, bạn vẫn có thể tự vận hành máy chủ của riêng mình, nhưng dùng các máy chủ chính thức không chắc cũng ổn.</string>
     <string name="sync_type_summary_piped">Dành cho chuyên gia, đã lỗi thời:\nLưu dữ liệu danh sách phát và danh sách đăng ký trên Piped (%1$s). Vì Piped không có bất kỳ máy chủ công khai nào nữa, nên bạn phải tự vận hành máy chủ Piped của riêng mình.</string>
     <string name="switch_sync_type_warning">Nếu bạn trước đó dùng một cách đồng bộ dữ liệu khác, vui lòng sao lưu lại danh sách đăng ký và danh sách phát trước. Sau đó bạn mới có thể đổi cách đồng bộ trong phần cài đặt và nhập lại dữ liệu từ bản sao lưu.</string>
@@ -560,4 +560,6 @@
     <string name="channel_sort_popular">Nổi bật</string>
     <string name="channel_sort_oldest">Cũ nhất</string>
     <string name="app_language_open_failed">Không thể mở cài đặt ngôn ngữ ứng dụng.</string>
+    <string name="vitube_hide_shorts">Ẩn Shorts khỏi mục khám phá</string>
+    <string name="vitube_hide_shorts_summary">Ẩn Shorts đã nhận diện trong đề xuất Trang chủ, Xu hướng, bảng tin Kênh đăng ký và Tìm kiếm. Vẫn giữ video đã lưu và liên kết mở trực tiếp. Khởi động lại để áp dụng.</string>
 </resources>
