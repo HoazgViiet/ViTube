@@ -44,3 +44,10 @@ Nhánh làm việc: ai/chatgpt. Chỉ ChatGPT/điều phối viên cập nhật 
 - Kiểm tra tĩnh: Python ElementTree kiểm tra 4 XML hợp lệ, không trùng khóa; đối chiếu 554/554 khóa cần dịch của values/strings.xml với values-vi/strings.xml (8 khóa nhận diện/kỹ thuật không dịch). Chưa có Android SDK tại môi trường chat; assembleDebug và kiểm thử runtime NOT RUN.
 - Bàn giao Codex: fetch ai/chatgpt, build debug từ commit này bằng JDK/SDK đã cài; không ghi đè thay đổi local; kiểm tra cả cài mới và cập nhật APK, ngôn ngữ mặc định/đổi ngôn ngữ, Cài đặt sáng/tối, cuộn, mở nhiều submenu, trở về từ video đang phát; báo lỗi kèm Android version, thiết bị/emulator, logcat nếu còn. Antigravity review độc lập khi chủ dự án giao.
 - Lưu ý: chưa xác nhận nguyên nhân chồng hình (có thể liên quan renderer GPU); không thay đổi renderer toàn ứng dụng. Tiêu đề video và dữ liệu trả về từ máy chủ không thuộc bộ dịch UI. Chưa merge master.
+
+## 31/12/2026 (GMT+7) — VI-009 (khởi động ViTube 2.0)
+- Trạng thái: IN_PROGRESS; nhánh ai/chatgpt; base d6dda218a922030d068711c784af774cc71212fd.
+- Người dùng đã giao triển khai ViTube 2.0, ưu tiên sử dụng không tài khoản Google; phân việc Codex và Antigravity.
+- Phạm vi của ChatGPT: PreferenceKeys.kt, GeneralSettings.kt, general_settings.xml, strings.xml (EN/VI), helper DiscoveryFilter mới, DatabaseHelper.kt, HomeViewModel.kt, TrendsViewModel.kt, SearchPagingSource.kt, kiểm thử DiscoveryFilterTest.kt. Không sửa code player, service, layout màn hình chính; không sửa nhật ký/nhánh của AI khác.
+- Mục tiêu: công tắc ẩn Shorts khỏi danh sách khám phá (Trang chủ, Xu hướng, Kênh đăng ký, tìm kiếm), giữ mục đã lưu, link mở trực tiếp và video thường/livestream; chỉ dựa trên metadata Shorts xác nhận, không đoán từ độ dài. Mặc định tắt để giữ hành vi cũ. Làm rõ lưu trữ cục bộ không cần đăng nhập, giữ lựa chọn sync cũ không bắt buộc.
+- Kiểm thử Android: NOT RUN; build/QA do Codex thực hiện sau khi nhận bàn giao.
