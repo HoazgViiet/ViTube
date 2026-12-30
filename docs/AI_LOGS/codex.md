@@ -27,3 +27,18 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - Blocker: `git fetch` local bị từ chối quyền ghi `.git/FETCH_HEAD`; dùng GitHub API chỉ đọc để đối chiếu remote ai/codex. Commit/push local cần quyền ghi Git metadata.
 - Bước tiếp theo / người nhận bàn giao: Hoàng Việt/điều phối viên review kết quả và kiểm thử runtime theo VI-005 khi có thiết bị phù hợp.
 - Đồng bộ: PUSHED — commit 3cc3d5b38 đã được đẩy thành công lên ai/codex.
+
+## 2026-12-31 01:00 (GMT+7) — VI-010 (bắt đầu baseline ViTube 2.0)
+- AI: Codex
+- Trạng thái: IN_PROGRESS
+- Nhánh / base SHA: nhật ký trên ai/codex / mã nguồn kiểm thử `d43e17e7b87b628ea0b0402690b903fc9ceba59b` (VI-008 + VI-009)
+- Phạm vi file dự kiến: chỉ nhật ký `docs/AI_LOGS/codex.md`; mã nguồn chỉ đọc trong worktree kiểm thử `D:\ViTube-v2-test`; APK debug đầu ra sẽ lưu ngoài repo. Không sửa mã nguồn baseline.
+- Mục tiêu / tiêu chí nghiệm thu: chạy `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug`, xác minh nguồn commit và SHA-256 APK; kiểm thử runtime nếu thiết bị sẵn có.
+- Đã thực hiện: đọc phiếu Codex, roadmap, trạng thái, nhật ký AI; fetch origin; xác minh nhánh `ai/codex` sạch và baseline đúng SHA. Ghi nhận JDK/SDK chưa được tìm thấy qua PATH, biến môi trường và vị trí cài đặt mặc định; đang kiểm tra cấu hình/cài đặt còn lại.
+- File thay đổi dự kiến: docs/AI_LOGS/codex.md (log); không sửa file mã nguồn.
+- Kiểm thử: NOT RUN — chưa tạo worktree/chưa chạy Gradle.
+- Bằng chứng: `origin/ai/chatgpt` tại `d43e17e7b87b628ea0b0402690b903fc9ceba59b`; `origin/master` tại `ce3dfc6e1` tại thời điểm fetch.
+- Quyết định / giới hạn: làm VI-010 trước VI-011; không đổi nhánh hoặc thư mục `D:\ViTube-master`/Antigravity, không merge `master`.
+- Blocker: chưa xác định được JDK 17 và Android SDK 36 trong môi trường process hiện tại.
+- Bước tiếp theo / người nhận bàn giao: hoàn tất dò cấu hình Android sẵn có, tạo worktree riêng từ baseline đã xác nhận và chạy test/build; nếu toolchain thực sự không khả dụng, báo blocker kèm kết quả dò.
+- Đồng bộ: LOCAL ONLY (checkpoint trước khi bắt đầu test).
