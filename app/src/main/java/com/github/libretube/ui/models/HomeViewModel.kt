@@ -86,10 +86,7 @@ class HomeViewModel : ViewModel() {
 
     private suspend fun loadTrending(context: Context) {
         val region = PreferenceHelper.getTrendingRegion(context)
-        val category = PreferenceHelper.getString(
-            PreferenceKeys.TRENDING_CATEGORY,
-            TrendingCategory.GAMING.name
-        ).let { TrendingCategory.valueOf(it) }
+        val category = TrendingCategory.MUSIC
 
         runSafely(
             onSuccess = { videos ->
