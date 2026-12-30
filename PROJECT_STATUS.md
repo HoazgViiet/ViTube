@@ -1,9 +1,12 @@
 # ViTube — Trung tâm tiến độ AI
 
-> Bản ghi khởi tạo ngày 31/12/2026 (GMT+7). Đây không phải dashboard thời gian thực. Các AI trao đổi qua GitHub bằng commit, nhật ký, pull request và bằng chứng build. Công việc local chưa đồng bộ thì người khác không thể thấy.
+> Bản ghi cập nhật ngày 31/12/2026 (GMT+7). Đây không phải dashboard thời gian thực. Các AI trao đổi qua GitHub bằng commit, nhật ký, pull request và bằng chứng build. Công việc local chưa đồng bộ thì người khác không thể thấy.
 
 ## Mở nhanh
 - [Bảng nhiệm vụ](TASKS.md)
+- [Lộ trình ViTube 2.0](docs/VITUBE_2_0_ROADMAP.md)
+- [Phiếu giao việc Codex](docs/AI_ASSIGNMENTS/CODEX.md)
+- [Phiếu giao việc Antigravity](docs/AI_ASSIGNMENTS/ANTIGRAVITY.md)
 - [Quy tắc chung AGENTS.md](AGENTS.md)
 - [Quy trình phối hợp / cài đặt Windows](docs/AI_WORKFLOW.md)
 - [Mẫu nhật ký bàn giao](docs/AI_HANDOFF_TEMPLATE.md)
@@ -16,11 +19,15 @@
 - [GitHub Actions](https://github.com/HoazgViiet/ViTube/actions)
 - [Build APK hiện tại](https://github.com/HoazgViiet/ViTube/actions/runs/52797854565)
 
-## Trạng thái đã biết
-- ViTube đã có thay đổi nhận diện trên master (30 file, commit b928f42); chưa có bằng chứng kiểm thử Android runtime.
-- Workflow APK đã có trên master (commit e76cbf2), bản build đầu đang queued ở lần kiểm tra khởi tạo framework. Không coi APK là sẵn sàng trước khi kiểm tra artifact.
-- Người dùng báo Codex trên Windows đang xử lý việc thiếu JDK/SDK. ChatGPT không truy cập được trạng thái máy Windows trực tiếp.
-- Chưa có công việc Antigravity đã thực hiện được xác minh.
+## Trạng thái đã biết — kick-off 2.0
+- Master giữ bản tích hợp trước đây; các chỉnh sửa VI-008 + VI-009 đã commit trên [ai/chatgpt](https://github.com/HoazgViiet/ViTube/commit/d43e17e7b87b628ea0b0402690b903fc9ceba59b), chưa merge và chưa build Android.
+- VI-008: nền danh sách Cài đặt, insets, ưu tiên tiếng Việt; cần xác nhận runtime.
+- VI-009: công tắc ẩn Shorts trong Home/Xu hướng/Kênh đăng ký/Tìm kiếm và lời chào local-first không cần tài khoản. Kiểm tra tĩnh 3 XML, 556/556 khóa dịch; 2 unit test đã viết chưa chạy.
+- Workflow APK #52797854565 đã kết thúc cancelled; không có bằng chứng artifact của run đó. Codex đã xác nhận APK cũ tồn tại trên máy Windows bằng kích thước/hash ([nhật ký Codex](https://github.com/HoazgViiet/ViTube/blob/ai/codex/docs/AI_LOGS/codex.md)); commit build và runtime chưa xác minh. VI-003 REVIEW.
+- Codex đã được giao VI-010 (baseline build/test) rồi VI-011 (livestream), VI-012 (player), VI-014 (local data). Tình trạng thực thi mới **chưa xác minh**; không tự coi đã bắt đầu.
+- Antigravity đã được giao VI-004 (review độc lập) rồi VI-013 (UI layout). Tình trạng thực thi mới **chưa xác minh**.
+- VI-016: chỉ tích hợp khi người dùng duyệt sau build/test. Không thay đổi nhánh ai/codex/ai/antigravity thay mặt họ.
+- Repo fork hiện tắt Issues; dùng tài liệu nhiệm vụ và nhật ký nhánh là cơ chế chính, không tuyên bố theo dõi thời gian thực.
 
 ## Cách cập nhật
 1. Mở ba nhật ký theo các link phía trên và kiểm tra thời điểm/commit cuối.
