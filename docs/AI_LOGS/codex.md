@@ -154,5 +154,14 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - UI: thông báo riêng cho không có nội dung, lỗi tải và timeout bằng tiếng Việt; nút thử lại ở Home/Trends.
 - Kiểm thử cuối: `:app:testDebugUnitTest :app:assembleDebug` PASS, 58 actionable tasks (5 executed, 53 up-to-date), 14 tests, 0 failures/errors/skipped. `git diff --check` PASS. Một lượt test ban đầu lỗi vì phương thức JUnit trả về giá trị; đã sửa chữ ký và lượt cuối PASS.
 - APK debug hiện tại: SHA-256 `0830C52DD38BD46E767C6000CD2705DFC62BD3BE30B3F95DC6BE2EE5DB41B7DC`; runtime NOT_RUN. SDK không có emulator executable hoặc AVD; `adb devices -l` trước đó treo khi khởi động daemon.
-- Giới hạn: chưa xác nhận NewPipe trả dữ liệu VN thật hoặc kiểm tra retry/timeouts trên mạng/thết bị Android. Không khẳng định nguồn hoạt động runtime.
+- Giới hạn: chưa xác nhận NewPipe trả dữ liệu VN thật hoặc kiểm tra retry/timeouts trên mạng/thiết bị Android. Không khẳng định nguồn hoạt động runtime.
 - Bước tiếp theo: tiếp tục M2 theo hợp đồng UI/player; giữ HOME-02/03 và LIVE source runtime NOT_RUN để nghiệm thu M4 khi có thiết bị.
+
+## 2026-12-31 17:05 (GMT+7) — VI-018/M2 (UI và trình phát, checkpoint trước sửa)
+- AI: Codex
+- Trạng thái: IN_PROGRESS
+- Nhánh / base SHA: ai/codex / `32bf151ac`; M1 source+tests đã push, worktree sạch.
+- Phạm vi dự kiến: review native header/nav/Home/Library/video layout; `PlayerFragment.kt`, player controls/resources, `PlayerHelper.kt`, `AbstractPlayerService.kt`, `OnlinePlayerService.kt`, audio track support, PiP/live seek. Chỉ sửa các luồng đã duyệt; không đổi engine livestream.
+- Kết quả hiện tại: M1 unit/build PASS (14 tests); không có emulator/AVD hoặc thiết bị online nên UI/player runtime NOT_RUN.
+- Mục tiêu M2: ghép UI theo demo đã checksum-verify, giữ thứ tự tab, loại hàng/nút bị xóa; dùng metadata/Media3 thật cho audio track, double-tap, hold 2x, PiP và live edge; đánh dấu capability không có là BLOCKED.
+- Bước tiếp theo: đọc player code/settings/resource IDs và review VI-013 XML cùng màn hình HTML; tránh chép đè các thay đổi Codex Home/M1.
