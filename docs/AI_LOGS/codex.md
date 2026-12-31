@@ -133,3 +133,14 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - Runtime: `adb devices -l` chưa lấy được kết quả (ADB daemon start xong nhưng CLI bị treo); NOT_RUN, chưa có thiết bị xác nhận.
 - Giới hạn / bước tiếp: hoàn tất review HTML tương tác nếu Node/Playwright được khôi phục; M1 kiểm tra API Home/Music/Live và triển khai state timeout/error/retry/cancellation. Không đánh dấu runtime đạt.
 - Đồng bộ: checkpoint `89166c94b` PUSHED; các thay đổi source M0 đang LOCAL ONLY cho tới commit riêng.
+
+## 2026-12-31 16:50 (GMT+7) — VI-018/M1 (P0 dữ liệu, checkpoint trước sửa)
+- AI: Codex
+- Trạng thái: IN_PROGRESS
+- Nhánh / base SHA: ai/codex / `a3911cdb0` (M0 source+tests đã push; worktree sạch).
+- Phạm vi dự kiến: `NewPipeMediaServiceRepository.kt`, `MediaServiceRepository.kt`, `HomeViewModel.kt`, `TrendsViewModel.kt`, `HomeFragment.kt`, `TrendsFragment.kt`, shared request helper if needed, Home/Trends layouts and strings, plus targeted unit tests. Review current player pipeline only for regression; no player edits in M1.
+- Đã xác minh: Home hardcodes MUSIC; NewPipeExtractor jar contains general YouTube kiosk factory registered as `Trending` at `/feed/trending`, and Music/Live kiosks separately. `PreferenceHelper.getTrendingRegion()` is currently fixed to `VN`.
+- Lỗi hiện trạng: `runSafely` swallows exceptions, empty responses, and cancellation into the same no-op; Home only has a single global loading/empty view; Trends maps timeout to empty via `withTimeoutOrNull` and maps exceptions to empty `VN` streams. Retrying is present, but no state distinction.
+- Mục tiêu M1: use the verified general kiosk for Home, preserve Music/Live categories, make Loading/Content/Empty/Error explicit, add bounded retry-capable failures, and keep cancellation from publishing stale data. Never turn timeout/network errors into empty content or fallback country.
+- Kiểm thử trước M1: M0 `:app:testDebugUnitTest :app:assembleDebug` PASS (11 tests); unit resources compiled. Runtime NOT_RUN; adb command hung during daemon startup.
+- Bước tiếp theo: implement typed request/result states and inspect failure/empty paths in Home/Trends UI, then test timeout, error, empty, and success cases.
