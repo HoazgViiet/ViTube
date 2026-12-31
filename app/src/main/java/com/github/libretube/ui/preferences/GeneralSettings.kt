@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import androidx.core.app.ActivityCompat
+import androidx.core.os.ConfigurationCompat
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.github.libretube.BuildConfig
@@ -47,10 +48,12 @@ class GeneralSettings : BasePreferenceFragment() {
             // on newer Android versions, the language is set through Android settings
 
             // set displayed current settings value (i.e. current app language)
-            val currentLocale = Locale.getDefault()
-            language?.entries = arrayOf(currentLocale.displayLanguage)
-            language?.entryValues = arrayOf(currentLocale.isO3Country)
-            language?.value = currentLocale.isO3Country
+            val currentLocale = ConfigurationCompat.getLocales(requireContext().resources.configuration)[0]
+                ?: Locale.getDefault()
+            language?.isPersistent = false
+            language?.entries = arrayOf(currentLocale.getDisplayName(currentLocale))
+            language?.entryValues = arrayOf(currentLocale.toLanguageTag())
+            language?.value = currentLocale.toLanguageTag()
 
             // open Android settings for per-app language preference for the app
             language?.setOnPreferenceClickListener { _ ->
@@ -60,11 +63,17 @@ class GeneralSettings : BasePreferenceFragment() {
                             .setData(Uri.fromParts("package", BuildConfig.APPLICATION_ID, null))
                     )
                 } catch (e: Exception) {
-                    context?.toastFromMainThread("Failed to open per-app language settings: ${e.message}")
+                    context?.toastFromMainThread(R.string.app_language_open_failed)
                 }
                 true
             }
         }
+
+        findPreference<Preference>(PreferenceKeys.HIDE_DISCOVERY_SHORTS)
+            ?.setOnPreferenceChangeListener { _, _ ->
+                RequireRestartDialog().show(childFragmentManager, RequireRestartDialog::class.java.name)
+                true
+            }
 
         val autoRotation = findPreference<ListPreference>(PreferenceKeys.ORIENTATION)
         autoRotation?.setOnPreferenceChangeListener { _, _ ->

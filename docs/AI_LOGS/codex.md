@@ -118,3 +118,18 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - Tài liệu GitHub đã đọc: `CODEX_START.md` và `TASKS.md` trên `ai/codex`; M0 còn TODO. Mốc M0 yêu cầu baseline và tích hợp chọn lọc, không merge master.
 - Kiểm thử/build M0: NOT_RUN tại thời điểm checkpoint.
 - Bước tiếp theo: kiểm tra log/ngày giờ, worktree list và branch refs; đọc đặc tả/contract/acceptance; xác minh checksum và mở demo.
+
+## 2026-12-31 16:48 (GMT+7) — VI-018/M0 (baseline và tích hợp chọn lọc)
+- AI: Codex
+- Trạng thái: REVIEW
+- Nhánh / base SHA: ai/codex; checkpoint `89166c94b`; source changes được kiểm tra trên base handoff `036c7f053`.
+- Đã bảo toàn: phần log Codex cũ cùng checkpoint tiếp quản đã commit/push ở `89166c94b`; không đụng worktree test `D:\ViTube-v2-test` hoặc worktree Gradle cũ.
+- Đã review refs: sau fetch, `ai/codex` handoff `036c7f053`, `ai/chatgpt` `8dabba364`, `ai/antigravity` `ce2ce9b62`. Reviewed VI-008/009/017 và VI-013 theo từng file; không merge toàn nhánh.
+- Tích hợp: logo VI-017 từ commit `0196e3cf9`; locale mặc định tiếng Việt và sửa render Cài đặt VI-008; bộ lọc Shorts VI-009 cho Home/Trends/feed/tìm kiếm và kiểm thử. URL video trực tiếp, dữ liệu Shorts không xác định và thư viện/history không bị lọc.
+- Quyết định UI Antigravity: không chép `fragment_home.xml` vì còn nút chọn vùng và xung đột vùng tab Home đã được Codex làm; các layout Library/video row được review, để M2 ghép sau đối chiếu toàn màn hình.
+- Demo: Node/Python/Playwright không có trong PATH, nên lệnh Node chính thức và `check-vitube-demo.py` NOT_RUN. Dùng .NET built-in xác minh từng phần, gzip và SHA-256, tái dựng chính xác 103193 byte; HTML hash PASS `22293dd2294498ecdcdf0b71dd7ec1fdd0da84a2d3c37cbad177b86a12440d36`. Chrome headless screenshot 390x844 đã mở/xem; chưa chạy tương tác toàn bộ HTML. Ảnh gợi ý tab thứ tư bị cắt ở viewport screenshot cần xác minh bằng browser QA.
+- Baseline tại handoff: `:app:testDebugUnitTest :app:assembleDebug` PASS (58 tasks; baseline result 9 unit tests pass). Runtime NOT_RUN.
+- Sau tích hợp M0: `:app:testDebugUnitTest :app:assembleDebug` PASS; 58 actionable tasks (21 executed, 37 up-to-date); 11 tests, 0 failures/errors/skipped. `git diff --check` PASS. APK debug 25406047 byte; SHA-256 `496F1465CFCDB906B5F3E90DB6AB6C95FF7647C0D9C89BE6242FA45B0FA07812`.
+- Runtime: `adb devices -l` chưa lấy được kết quả (ADB daemon start xong nhưng CLI bị treo); NOT_RUN, chưa có thiết bị xác nhận.
+- Giới hạn / bước tiếp: hoàn tất review HTML tương tác nếu Node/Playwright được khôi phục; M1 kiểm tra API Home/Music/Live và triển khai state timeout/error/retry/cancellation. Không đánh dấu runtime đạt.
+- Đồng bộ: checkpoint `89166c94b` PUSHED; các thay đổi source M0 đang LOCAL ONLY cho tới commit riêng.
