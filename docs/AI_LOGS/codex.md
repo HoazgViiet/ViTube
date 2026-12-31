@@ -197,3 +197,10 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - APK debug hiện tại: `app/build/outputs/apk/debug/app-debug.apk`, 25,412,115 bytes; SHA-256 `31C96B05D53A6F94BCBEB4BAD09A3496A9C67E7B23B4478AEB763AC7CDAC5B1D`.
 - Runtime: tất cả kiểm thử chức năng/permission/đường dẫn tệp/hình native và install/update NOT_RUN; không có emulator/AVD hay thiết bị online. Mã nguồn/compile không chứng minh các tiêu chí đó.
 - Bước tiếp theo: checkpoint M4; chạy unit/lint/build từ commit cuối, lấy size/SHA APK, thử thiết bị nếu môi trường có sẵn; giữ các blocker và acceptance runtime chưa chạy ở trạng thái rõ ràng.
+
+## 2026-12-31 17:23 (GMT+7) — VI-018/M4 (checkpoint QA)
+- AI: Codex
+- Trạng thái: IN_PROGRESS
+- Nhánh / base SHA: ai/codex / `d4a73064c`; worktree sạch sau khi push M3.
+- Phạm vi: `:app:testDebugUnitTest`, `:app:lintDebug`, `:app:assembleDebug`; xác minh APK output/checksum; dò lại AVD/thiết bị mà không thay cài đặt toàn máy.
+- Runtime install/update, media thật, permission, screenshot native và thao tác mạng: NOT_RUN nếu thiết bị vẫn vắng mặt; khi kết thúc giữ trạng thái REVIEW/BLOCKED, không gắn DONE cho toàn VI-018.
