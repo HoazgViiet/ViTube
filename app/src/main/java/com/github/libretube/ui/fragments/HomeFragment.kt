@@ -25,6 +25,8 @@ import com.github.libretube.ui.adapters.CarouselPlaylist
 import com.github.libretube.ui.adapters.CarouselPlaylistAdapter
 import com.github.libretube.ui.adapters.VideoCardsAdapter
 import com.github.libretube.ui.models.HomeViewModel
+import com.github.libretube.ui.models.ContentLoadState
+import com.github.libretube.ui.models.LoadFailureKind
 import com.github.libretube.ui.models.SubscriptionsViewModel
 import com.github.libretube.ui.models.TrendsViewModel
 import com.google.android.material.carousel.CarouselLayoutManager
@@ -79,6 +81,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         with(homeViewModel) {
             trending.observe(viewLifecycleOwner, ::showTrending)
+            trendingState.observe(viewLifecycleOwner, ::showTrendingState)
             feed.observe(viewLifecycleOwner, ::showFeed)
             bookmarks.observe(viewLifecycleOwner, ::showBookmarks)
             playlists.observe(viewLifecycleOwner, ::showPlaylists)
@@ -127,6 +130,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
 
         binding.refreshButton.setOnClickListener {
+            fetchHomeFeed()
+        }
+
+        binding.trendingRetry.setOnClickListener {
             fetchHomeFeed()
         }
 
@@ -179,8 +186,40 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             TrendsViewModel.TrendingStreams(region, trendingStreams.streams)
         )
 
-        makeVisible(binding.trendingRV, binding.trendingTV)
         trendingAdapter.submitList(trendingStreams.streams.take(10))
+        binding.trendingTV.isVisible = true
+        binding.trendingRV.isVisible = trendingStreams.streams.isNotEmpty()
+    }
+
+    private fun showTrendingState(state: ContentLoadState<List<StreamItem>>) {
+        when (state) {
+            ContentLoadState.Idle -> binding.trendingState.isGone = true
+            ContentLoadState.Loading -> binding.trendingState.isGone = true
+            is ContentLoadState.Content -> {
+                binding.trendingState.isGone = true
+                binding.trendingRV.isVisible = state.value.isNotEmpty()
+            }
+            ContentLoadState.Empty -> {
+                binding.trendingTV.isVisible = true
+                binding.trendingRV.isGone = true
+                binding.trendingStateMessage.setText(R.string.content_empty_vietnam)
+                binding.trendingRetry.isVisible = true
+                binding.trendingState.isVisible = true
+            }
+            is ContentLoadState.Error -> {
+                binding.trendingTV.isVisible = true
+                binding.trendingRV.isGone = true
+                binding.trendingStateMessage.setText(
+                    if (state.kind == LoadFailureKind.TIMEOUT) {
+                        R.string.content_request_timeout
+                    } else {
+                        R.string.content_load_failed
+                    }
+                )
+                binding.trendingRetry.isVisible = true
+                binding.trendingState.isVisible = true
+            }
+        }
     }
 
     private fun showFeed(streamItems: List<StreamItem>?) {
@@ -253,6 +292,18 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     }
 
     private fun showNothingHere() {
+        val state = homeViewModel.trendingState.value
+        binding.emptyMessage.setText(
+            when (state) {
+                ContentLoadState.Empty -> R.string.content_empty_vietnam
+                is ContentLoadState.Error -> if (state.kind == LoadFailureKind.TIMEOUT) {
+                    R.string.content_request_timeout
+                } else {
+                    R.string.content_load_failed
+                }
+                else -> R.string.emptyList
+            }
+        )
         binding.nothingHere.isVisible = true
         binding.scroll.isVisible = false
     }

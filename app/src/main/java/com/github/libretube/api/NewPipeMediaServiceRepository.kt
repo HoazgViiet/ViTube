@@ -269,6 +269,7 @@ class NewPipeMediaServiceRepository : MediaServiceRepository {
             TrendingCategory.PODCASTS -> it to "trending_podcasts_episodes"
             TrendingCategory.MUSIC -> it to "trending_music"
             TrendingCategory.LIVE -> it to "live"
+            TrendingCategory.HOME -> it to "Trending"
         }
     }
 

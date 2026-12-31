@@ -562,4 +562,7 @@
     <string name="app_language_open_failed">Không thể mở cài đặt ngôn ngữ ứng dụng.</string>
     <string name="vitube_hide_shorts">Ẩn Shorts khỏi mục khám phá</string>
     <string name="vitube_hide_shorts_summary">Ẩn Shorts đã nhận diện trong đề xuất Trang chủ, Xu hướng, bảng tin Kênh đăng ký và Tìm kiếm. Vẫn giữ video đã lưu và liên kết mở trực tiếp. Khởi động lại để áp dụng.</string>
+    <string name="content_empty_vietnam">Hiện chưa có nội dung cho Việt Nam.</string>
+    <string name="content_load_failed">Không tải được nội dung. Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="content_request_timeout">Yêu cầu tải dữ liệu quá thời gian. Hãy thử lại.</string>
 </resources>

@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.os.bundleOf
 import androidx.core.view.isGone
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -28,7 +29,8 @@ import com.github.libretube.ui.adapters.VideoCardsAdapter
 import com.github.libretube.ui.base.DynamicLayoutManagerFragment
 import com.github.libretube.ui.models.TrendsViewModel
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
+import com.github.libretube.ui.models.ContentLoadState
+import com.github.libretube.ui.models.LoadFailureKind
 import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.launch
 
@@ -116,22 +118,32 @@ class TrendsContentFragment : DynamicLayoutManagerFragment(R.layout.fragment_tre
         binding.recview.adapter = adapter
         binding.recview.layoutManager?.onRestoreInstanceState(viewModel.recyclerViewState)
 
-        viewModel.trendingVideos.observe(viewLifecycleOwner) { categoryMap ->
-            val videos = categoryMap[category] ?: return@observe
-
-            toggleLoadingIndicator(false)
-
-            adapter.submitList(videos.streams)
-
-            val trendingRegion = PreferenceHelper.getTrendingRegion(requireContext())
-            if (videos.streams.isEmpty() && (videos.region == trendingRegion)) {
-                Snackbar.make(
-                    requireParentFragment().requireView(),
-                    "Không có nội dung hoặc chưa thể tải dữ liệu tại Việt Nam.",
-                    Snackbar.LENGTH_INDEFINITE
-                ).setAction(R.string.retry) { refreshTrending() }.show()
+        viewModel.trendingStates.observe(viewLifecycleOwner) { stateMap ->
+            when (val state = stateMap[category] ?: ContentLoadState.Idle) {
+                ContentLoadState.Idle -> Unit
+                ContentLoadState.Loading -> toggleLoadingIndicator(true)
+                is ContentLoadState.Content -> {
+                    toggleLoadingIndicator(false)
+                    binding.contentState.isGone = true
+                    binding.recview.isVisible = true
+                    adapter.submitList(state.value)
+                }
+                ContentLoadState.Empty -> showContentState(
+                    R.string.content_empty_vietnam,
+                    adapter
+                )
+                is ContentLoadState.Error -> showContentState(
+                    if (state.kind == LoadFailureKind.TIMEOUT) {
+                        R.string.content_request_timeout
+                    } else {
+                        R.string.content_load_failed
+                    },
+                    adapter
+                )
             }
         }
+
+        binding.contentStateRetry.setOnClickListener { refreshTrending() }
 
         binding.homeRefresh.isEnabled = true
         binding.homeRefresh.setOnRefreshListener {
@@ -174,7 +186,18 @@ class TrendsContentFragment : DynamicLayoutManagerFragment(R.layout.fragment_tre
     private fun toggleLoadingIndicator(show: Boolean) {
         binding.recview.alpha = if (show) 0.3f else 1.0f
         binding.progressBar.isGone = !show
-        if (!show) binding.homeRefresh.isRefreshing = false
+        if (show) binding.contentState.isGone = true else binding.homeRefresh.isRefreshing = false
+    }
+
+    private fun showContentState(
+        messageRes: Int,
+        adapter: VideoCardsAdapter
+    ) {
+        toggleLoadingIndicator(false)
+        adapter.submitList(emptyList())
+        binding.recview.isGone = true
+        binding.contentStateMessage.setText(messageRes)
+        binding.contentState.isVisible = true
     }
 
     fun refreshTrending() {

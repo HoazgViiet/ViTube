@@ -1,6 +1,7 @@
 package com.github.libretube.ui.models
 
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -43,14 +44,13 @@ class HomeViewModel : ViewModel() {
 
     val trending: MutableLiveData<Pair<TrendingCategory, TrendsViewModel.TrendingStreams>> =
         MutableLiveData(null)
+    val trendingState = MutableLiveData<ContentLoadState<List<StreamItem>>>(ContentLoadState.Idle)
     val feed: MutableLiveData<List<StreamItem>> = MutableLiveData(null)
     val bookmarks: MutableLiveData<List<PlaylistBookmark>> = MutableLiveData(null)
     val playlists: MutableLiveData<List<Playlists>> = MutableLiveData(null)
     val continueWatching: MutableLiveData<List<StreamItem>> = MutableLiveData(null)
     val isLoading: MutableLiveData<Boolean> = MutableLiveData(true)
     val loadedSuccessfully: MutableLiveData<Boolean> = MutableLiveData(false)
-
-    private val sections get() = listOf(trending, feed, bookmarks, playlists, continueWatching)
 
     private var loadHomeJob: Job? = null
 
@@ -61,6 +61,7 @@ class HomeViewModel : ViewModel() {
         onUnusualLoadTime: () -> Unit
     ) {
         isLoading.value = true
+        if (visibleItems.contains(TRENDING)) trendingState.value = ContentLoadState.Loading
 
         loadHomeJob?.cancel()
         loadHomeJob = viewModelScope.launch {
@@ -72,41 +73,50 @@ class HomeViewModel : ViewModel() {
                     async { if (visibleItems.contains(PLAYLISTS)) loadPlaylists() },
                     async { if (visibleItems.contains(WATCHING)) loadVideosToContinueWatching() }
                 )
-                loadedSuccessfully.value = sections.any { it.value != null }
+                loadedSuccessfully.value = hasVisibleContent()
                 isLoading.value = false
             }
 
-            withContext(Dispatchers.IO) {
-                delay(UNUSUAL_LOAD_TIME_MS)
-                if (result.isActive) {
-                    onUnusualLoadTime.invoke()
-                }
+            delay(UNUSUAL_LOAD_TIME_MS)
+            if (result.isActive) {
+                onUnusualLoadTime.invoke()
             }
         }
     }
 
     private suspend fun loadTrending(context: Context) {
         val region = PreferenceHelper.getTrendingRegion(context)
-        val category = TrendingCategory.MUSIC
-
-        runSafely(
-            onSuccess = { videos ->
-                val hideShorts = DiscoveryFilter.hideShorts
-                trending.updateIfChanged(
-                    Pair(
-                        category,
-                        TrendsViewModel.TrendingStreams(
-                            region,
-                            videos.filter { DiscoveryFilter.allows(it.isShort, hideShorts) }
-                        )
-                    )
-                )
+        val category = TrendingCategory.HOME
+        val result = loadContent(
+            timeoutMillis = REQUEST_TIMEOUT_MS,
+            request = {
+                withContext(Dispatchers.IO) {
+                    val hideShorts = DiscoveryFilter.hideShorts
+                    MediaServiceRepository.instance.getTrending(region, category)
+                        .filter { DiscoveryFilter.allows(it.isShort, hideShorts) }
+                }
             },
-            ioBlock = {
-                MediaServiceRepository.instance.getTrending(region, category)
-            }
+            isEmpty = List<StreamItem>::isEmpty,
+            onError = { Log.e("HomeViewModel", "Home recommendations request failed", it) }
         )
+        trendingState.value = result
+        when (result) {
+            is ContentLoadState.Content -> trending.updateIfChanged(
+                category to TrendsViewModel.TrendingStreams(region, result.value)
+            )
+            ContentLoadState.Empty -> trending.updateIfChanged(
+                category to TrendsViewModel.TrendingStreams(region, emptyList())
+            )
+            ContentLoadState.Idle, ContentLoadState.Loading, is ContentLoadState.Error -> Unit
+        }
     }
+
+    private fun hasVisibleContent(): Boolean =
+        trending.value?.second?.streams?.isNotEmpty() == true ||
+            feed.value?.isNotEmpty() == true ||
+            bookmarks.value?.isNotEmpty() == true ||
+            playlists.value?.isNotEmpty() == true ||
+            continueWatching.value?.isNotEmpty() == true
 
     private suspend fun loadFeed(subscriptionsViewModel: SubscriptionsViewModel) {
         runSafely(
@@ -161,6 +171,7 @@ class HomeViewModel : ViewModel() {
     }
 
     companion object {
+        private const val REQUEST_TIMEOUT_MS = 20_000L
         private const val UNUSUAL_LOAD_TIME_MS = 10000L
         private const val FEATURED = "featured"
         private const val WATCHING = "watching"

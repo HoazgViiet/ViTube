@@ -144,3 +144,15 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - Mục tiêu M1: use the verified general kiosk for Home, preserve Music/Live categories, make Loading/Content/Empty/Error explicit, add bounded retry-capable failures, and keep cancellation from publishing stale data. Never turn timeout/network errors into empty content or fallback country.
 - Kiểm thử trước M1: M0 `:app:testDebugUnitTest :app:assembleDebug` PASS (11 tests); unit resources compiled. Runtime NOT_RUN; adb command hung during daemon startup.
 - Bước tiếp theo: implement typed request/result states and inspect failure/empty paths in Home/Trends UI, then test timeout, error, empty, and success cases.
+
+## 2026-12-31 17:03 (GMT+7) — VI-018/M1 (P0 source/state implementation)
+- AI: Codex
+- Trạng thái: REVIEW — code/build đã kiểm tra; nguồn và luồng UI end-to-end cần thiết bị/mạng runtime.
+- Nhánh / base SHA: ai/codex; base `3190d7d01`.
+- Đã thực hiện: thêm kiosk Home tổng quát `Trending` (khác `trending_music` và `live`); giữ hai tab Music/Live. Source ID được xác minh từ bytecode NewPipeExtractor `894ae97`: `Trending` map tới factory `YoutubeTrendingLinkHandlerFactory`, URL `/feed/trending`. Region vẫn cố định VN qua `PreferenceHelper.getTrendingRegion()`.
+- State: Home/Trends phân biệt Idle/Loading/Content/Empty/Error; timeout 20 giây thành Error, lỗi mạng/khác không bị đổi thành danh sách rỗng; có retry rõ ràng; hủy coroutine không phát hành kết quả cũ. `runSafely` không còn nuốt CancellationException.
+- UI: thông báo riêng cho không có nội dung, lỗi tải và timeout bằng tiếng Việt; nút thử lại ở Home/Trends.
+- Kiểm thử cuối: `:app:testDebugUnitTest :app:assembleDebug` PASS, 58 actionable tasks (5 executed, 53 up-to-date), 14 tests, 0 failures/errors/skipped. `git diff --check` PASS. Một lượt test ban đầu lỗi vì phương thức JUnit trả về giá trị; đã sửa chữ ký và lượt cuối PASS.
+- APK debug hiện tại: SHA-256 `0830C52DD38BD46E767C6000CD2705DFC62BD3BE30B3F95DC6BE2EE5DB41B7DC`; runtime NOT_RUN. SDK không có emulator executable hoặc AVD; `adb devices -l` trước đó treo khi khởi động daemon.
+- Giới hạn: chưa xác nhận NewPipe trả dữ liệu VN thật hoặc kiểm tra retry/timeouts trên mạng/thết bị Android. Không khẳng định nguồn hoạt động runtime.
+- Bước tiếp theo: tiếp tục M2 theo hợp đồng UI/player; giữ HOME-02/03 và LIVE source runtime NOT_RUN để nghiệm thu M4 khi có thiết bị.

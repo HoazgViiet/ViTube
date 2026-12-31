@@ -581,4 +581,7 @@
     <string name="app_language_open_failed">Unable to open app language settings.</string>
     <string name="vitube_hide_shorts">Hide Shorts in discovery</string>
     <string name="vitube_hide_shorts_summary">Hide recognized Shorts in Home recommendations, Trending, subscription feeds and search. Saved videos and direct links remain available. Restart to apply.</string>
+    <string name="content_empty_vietnam">No content is available for Vietnam right now.</string>
+    <string name="content_load_failed">Could not load content. Check your connection and try again.</string>
+    <string name="content_request_timeout">The request timed out. Try again.</string>
 </resources>
