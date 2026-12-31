@@ -43,3 +43,7 @@ Nhánh làm việc: ai/chatgpt. Chỉ ChatGPT/điều phối viên cập nhật 
 - Android Kotlin/Gradle/runtime: NOT_RUN. Không tuyên bố đây là APK hoàn chỉnh hay9/9chức năng hoạt động. UI mock, data/video/audio/download trong HTML vẫn là mẫu và bị cấm đưa vào production.
 - Bàn giao: Codex chạy CODEX_START M0–M4, đối chiếu source/ảnh, nguồn thật, kiểm thử từng ID, báo commit/APK/hash và blocker. Antigravity tạm dừng; không chờ nó. Không tự thiết kế lại, không sửa payload/hash để qua test, không merge master, không destructive Git.
 - Trạng thái: REVIEW — bộ bàn giao đã chuẩn bị, chờ Codex thực thi trong phiên của chủ dự án; không có quyền điều khiển phiên VS Code hoặc tiến trình nền của người dùng.
+
+## 2026-12-31 — VI-018/M2 corrective review (checkpoint)
+- ChatGPT; chủ dự án cho phép sửa trực tiếp ai/codex sau khi xem APK thử nghiệm. Base `99659c4ef485e74a9200fa63ad28a8eb0e254e57`. Codex M4 đã bàn giao REVIEW; runtime chưa chạy. Không sửa master.
+- Phạm vi: theme ViTube, menu/header/nav, tách Music/Live, nút đóng Cài đặt, trạng thái tải Trends; giữ player/download/DB. Kiểm tra tĩnh và bàn giao Codex build/runtime. Chưa có logcat nên không tuyên bố khắc phục nguồn thật. Local Windows không quan sát được; chủ dự án cần bảo toàn local trước đồng bộ.
