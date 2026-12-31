@@ -16,49 +16,34 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.github.libretube.R
-import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.TrendingCategory
 import com.github.libretube.constants.IntentData
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.databinding.FragmentTrendsBinding
 import com.github.libretube.databinding.FragmentTrendsContentBinding
 import com.github.libretube.extensions.serializable
-import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.ui.adapters.VideoCardsAdapter
 import com.github.libretube.ui.base.DynamicLayoutManagerFragment
 import com.github.libretube.ui.models.ContentLoadState
 import com.github.libretube.ui.models.LoadFailureKind
 import com.github.libretube.ui.models.TrendsViewModel
-import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.launch
 
-class TrendsFragment : Fragment(R.layout.fragment_trends) {
+open class TrendsFragment : Fragment(R.layout.fragment_trends) {
+    protected open val discoveryCategory: TrendingCategory = TrendingCategory.MUSIC
     private var _binding: FragmentTrendsBinding? = null
     private val binding get() = _binding!!
-    private var tabMediator: TabLayoutMediator? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentTrendsBinding.bind(view)
-        val categories = MediaServiceRepository.instance.getTrendingCategories()
-        binding.pager.adapter = TrendsAdapter(this, categories)
-        binding.tabLayout.isGone = categories.size <= 1
+        // A Music destination never restores the last Live tab preference.
+        binding.pager.adapter = TrendsAdapter(this, listOf(discoveryCategory))
+        binding.pager.isUserInputEnabled = false
+        binding.tabLayout.isGone = true
         binding.trendingRegion.isGone = true
-        tabMediator = TabLayoutMediator(binding.tabLayout, binding.pager) { tab, position ->
-            tab.text = getString(categories[position].titleRes)
-        }.also { it.attach() }
-
-        val initialCategory = categories.firstOrNull {
-            it.name == PreferenceHelper.getString(PreferenceKeys.TRENDING_CATEGORY, TrendingCategory.MUSIC.name)
-        }
-        if (initialCategory != null) {
-            binding.pager.setCurrentItem(categories.indexOf(initialCategory), false)
-        }
     }
 
     override fun onDestroyView() {
-        tabMediator?.detach()
-        tabMediator = null
         _binding?.pager?.adapter = null
         _binding = null
         super.onDestroyView()

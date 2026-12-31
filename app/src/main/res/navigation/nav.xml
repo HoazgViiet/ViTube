@@ -60,6 +60,11 @@
         android:label="fragment_trends"
         tools:layout="@layout/fragment_trends_content" />
     <fragment
+        android:id="@+id/liveDiscoveryFragment"
+        android:name="com.github.libretube.ui.fragments.LiveDiscoveryFragment"
+        android:label="@string/live"
+        tools:layout="@layout/fragment_trends" />
+    <fragment
         android:id="@+id/subscriptionsFragment"
         android:name="com.github.libretube.ui.fragments.SubscriptionsFragment"
         android:label="fragment_subscriptions"

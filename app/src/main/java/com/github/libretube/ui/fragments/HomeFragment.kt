@@ -14,7 +14,6 @@ import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.TrendingCategory
 import com.github.libretube.api.obj.Playlists
 import com.github.libretube.api.obj.StreamItem
-import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.constants.PreferenceKeys.HOME_TAB_CONTENT
 import com.github.libretube.databinding.FragmentHomeBinding
 import com.github.libretube.db.obj.PlaylistBookmark
@@ -117,15 +116,13 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.trendingCategory.isGone = true
         binding.homeTab.setOnClickListener { fetchHomeFeed() }
         binding.musicTab.setOnClickListener {
-            PreferenceHelper.putString(PreferenceKeys.TRENDING_CATEGORY, TrendingCategory.MUSIC.name)
             findNavController().navigate(R.id.action_homeFragment_to_trendsFragment)
         }
         binding.subscriptionsTab.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_subscriptionsFragment)
         }
         binding.liveTab.setOnClickListener {
-            PreferenceHelper.putString(PreferenceKeys.TRENDING_CATEGORY, TrendingCategory.LIVE.name)
-            findNavController().navigate(R.id.action_homeFragment_to_trendsFragment)
+            findNavController().navigate(R.id.liveDiscoveryFragment)
         }
 
         binding.refreshButton.setOnClickListener {

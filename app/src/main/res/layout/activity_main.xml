@@ -42,7 +42,8 @@
         app:itemIconSize="24dp"
         app:itemIconTint="@color/vitube_nav_icon"
         app:itemTextColor="@color/vitube_nav_text"
-        app:labelVisibilityMode="selected" />
+        app:itemHorizontalTranslationEnabled="false"
+        app:labelVisibilityMode="labeled" />
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragment"
