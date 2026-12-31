@@ -91,3 +91,30 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - File mã nguồn thay đổi: không có.
 - Bước tiếp theo / người nhận: cần thiết bị Android online và logcat đã che định danh (hoặc xác nhận emulator khả dụng); sau đó phân loại extraction/network/manifest/decoder trước khi sửa player.
 - Đồng bộ: LOCAL ONLY (chờ commit/push nhật ký riêng).
+
+## 2026-12-31 02:13 (GMT+7) — VI-018 (đồng bộ UI và build kiểm thử)
+- AI: Codex
+- Trạng thái: REVIEW
+- Nhánh / base SHA: ai/codex; base `1553d59d01d298b8790ea99bce342f9ca5f08aea`; đã fast-forward tới `1f547dbcd9850a57c963f659ce4efab1f0bb4c91`.
+- Phạm vi: kiểm tra và đồng bộ 8 commit remote VI-018 (7 commit source và 1 commit đăng ký nhiệm vụ); ghi nhật ký Codex. Không sửa thiết kế được duyệt, không đổi pipeline phát livestream, không merge master.
+- Đã thực hiện: xác nhận working tree sạch trước đồng bộ; đọc phạm vi VI-018 trong `docs/AI_LOGS/chatgpt.md`; kiểm tra diff và fast-forward nhánh `ai/codex`. Thay đổi `NewPipeMediaServiceRepository.kt` chỉ giới hạn danh mục Xu hướng còn Music/Live; không đổi `getStreams` hoặc logic phát.
+- File source nhận từ remote: `NewPipeMediaServiceRepository.kt`, `PreferenceHelper.kt`, `HomeFragment.kt`, `TrendsFragment.kt`, `HomeViewModel.kt`, `TrendsViewModel.kt`, `fragment_home.xml`. Nội dung theo phạm vi đã duyệt trong checkpoint VI-018.
+- Kiểm thử: PASS — chạy Gradle 9.4.1/JDK 17 với `:app:testDebugUnitTest :app:assembleDebug`; BUILD SUCCESSFUL, 58 task; unit test 9 tests, 0 failures, 0 errors, 0 skipped. `git diff --check` PASS. Có cảnh báo API AGP deprecated, Room index và Kotlin; không làm fail build. Runtime Android NOT RUN.
+- APK: PASS — debug APK từ source `1f547db`, 21,462,407 byte; SHA-256 `AA6615143D36359119DCEA05C091D9F57F25D16A73D3F0FDA016C378B02C9E54`; đã lưu thành `D:\ViTube-master\ViTube-2.0-UI-test.apk`, hash bản sao khớp.
+- File local thay đổi sau đồng bộ: chỉ nhật ký này; mã nguồn đang khớp `origin/ai/codex`.
+- Quyết định / giới hạn: UI đã được đồng bộ, chưa đánh giá runtime; artifact là APK debug thử nghiệm. Không sửa source để xử lý cảnh báo không liên quan hoặc đổi thiết kế.
+- Blocker: không còn blocker build. Kiểm thử giao diện trên thiết bị thật/emulator chưa chạy.
+- Bước tiếp theo / người nhận bàn giao: Hoàng Việt review UI và chạy smoke test Android theo checklist; Codex chờ nghiệm thu.
+- Đồng bộ: LOCAL ONLY (nhật ký chưa commit/push).
+
+## 2026-12-31 — VI-018/M0 (bàn giao và checkpoint trước triển khai)
+- AI: Codex
+- Trạng thái: IN_PROGRESS
+- Workspace / nhánh / base SHA: D:\ViTube-codex; ai/codex; 1f547dbcd9850a57c963f659ce4efab1f0bb4c91.
+- Thay đổi local được tiếp quản: chỉ phần bổ sung VI-018 ngày 2026-12-31 đã có trong file này; đã đọc và giữ nguyên toàn bộ nội dung. Chưa commit ở thời điểm checkpoint.
+- Phạm vi M0 dự kiến: đối chiếu nhánh AI; kiểm tra và dựng demo HTML chính thức; đánh giá tích hợp logo/locale/UI có chọn lọc; kiểm tra/build baseline và ghi lỗi hiện trạng. Chỉ sửa file sau khi xác nhận diff và phạm vi.
+- Lệnh kiểm tra đã chạy: `git status --short --branch`, `git diff -- docs/AI_LOGS/codex.md`, `git diff --stat`, `git diff --cached --stat`, `git log -8 --oneline --decorate`.
+- Kết quả: ai/codex trùng origin/ai/codex tại base SHA nêu trên; chỉ `docs/AI_LOGS/codex.md` modified; diff là phần nối thêm nhật ký VI-018 (15 dòng), không có staged change.
+- Tài liệu GitHub đã đọc: `CODEX_START.md` và `TASKS.md` trên `ai/codex`; M0 còn TODO. Mốc M0 yêu cầu baseline và tích hợp chọn lọc, không merge master.
+- Kiểm thử/build M0: NOT_RUN tại thời điểm checkpoint.
+- Bước tiếp theo: kiểm tra log/ngày giờ, worktree list và branch refs; đọc đặc tả/contract/acceptance; xác minh checksum và mở demo.
