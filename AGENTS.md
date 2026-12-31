@@ -34,3 +34,10 @@ Phạm vi: chỉ repository riêng `HoazgViiet/ViTube`. Đây là fork GPL của
 - Cập nhật nhật ký riêng với trạng thái, thời điểm, danh sách file, commit/PR nếu có, lệnh test, kết quả, blocker và bước tiếp theo. Dùng mẫu [bàn giao](docs/AI_HANDOFF_TEMPLATE.md).
 - Đưa nhiệm vụ về REVIEW khi đã thực hiện nhưng chưa được duyệt/tích hợp, BLOCKED khi cần trợ giúp, DONE chỉ khi tiêu chí nghiệm thu đã được chứng minh và chủ dự án hoặc điều phối viên xác nhận. Không tuyên bố runtime đã ổn nếu chỉ kiểm tra tĩnh.
 - Khi không còn làm, ghi trạng thái bàn giao rõ ràng. Báo cáo bằng tiếng Việt ngắn gọn, ghi các quyết định và giới hạn.
+
+## VI-018 — Bắt buộc dùng bản thiết kế đã chốt (31/12/2026)
+Chủ dự án yêu cầu đưa bộ bàn giao trực tiếp lên `ai/codex`; ChatGPT được phép cập nhật tài liệu, scripts thiết kế và mẫu ở nhánh này. Codex tiếp quản triển khai Android; Antigravity đang tạm dừng, không phụ thuộc việc nó hoạt động lại.
+
+Trước khi sửa UI, đọc [CODEX_START.md](CODEX_START.md), dựng HTML bằng `node scripts/prepare-vitube-demo.cjs`, mở và đối chiếu từng màn hình. Đặc tả và [IMPLEMENTATION_CONTRACT.md](docs/design/vitube-2.0/IMPLEMENTATION_CONTRACT.md) là tiêu chí, không tự thiết kế khác, không đóng gói WebView/mock thay native. Chỉ ngoại lệ logo placeholder và các giới hạn nguồn/OS đã ghi rõ. Giữ payload và hash tham chiếu; không sửa chúng để làm kiểm tra đạt.
+
+Theo các mốc M0–M4, báo cáo từng ID trong [ACCEPTANCE.md](docs/design/vitube-2.0/ACCEPTANCE.md). Kiểm thử HTML không chứng minh Kotlin, mạng, media, PiP, lưu/xóa file hay notification Android hoạt động. Chỉ bản source đúng commit được test/runtime mới được báo đạt. Không merge master hoặc công khai APK/khóa ký ngoài quy trình được duyệt.

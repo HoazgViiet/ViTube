@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "reference_status": "owner-approved; mock data and OS simulation are not Android acceptance",
+  "original_upload_sha256": "01bd17d3660be49670c514f5f48a1ebe58dde5b72d3ca79dc06ceec2d27c9710",
+  "output_filename": "ViTube_2.0_demo_final.html",
+  "output_bytes": 103193,
+  "output_sha256": "22293dd2294498ecdcdf0b71dd7ec1fdd0da84a2d3c37cbad177b86a12440d36",
+  "gzip_sha256": "ad2bde45cf0cdcddfd414d70030374cab1b4e102cc36b83ef29d3f687cd3816b",
+  "cleanup": "Removed one remaining external-phone-demo menu item, as explicitly requested. No other HTML redesign.",
+  "parts": [
+    {"file":"approved-demo.part01.b64","bytes":6001,"sha256":"58dfc20b17e792fd8ab1dcb70cd115ef41bea60134fc971ce7e42b933d5e5875"},
+    {"file":"approved-demo.part02.b64","bytes":6001,"sha256":"fb643d63382724a44befde4f7324225bedb6994dcef21e565824b07b006ab8a7"},
+    {"file":"approved-demo.part03.b64","bytes":6001,"sha256":"87ad256685fd5697f431f827db3b39c53f8254165823425aa245b27d3555938a"},
+    {"file":"approved-demo.part04.b64","bytes":6001,"sha256":"3f19c3caa3dc4cfe0a85905906bd5c9ee337707987ba0ee56df5a5cd0b0576b6"},
+    {"file":"approved-demo.part05.b64","bytes":6001,"sha256":"9c1833a7b90eafe74a3947c49ac63812c23b27e9241762a919e24720649e3685"},
+    {"file":"approved-demo.part06.b64","bytes":6001,"sha256":"fcf1a4deee1c8eda788a74ff66bf8753c136a7b64fd980cb9d142032f99e4341"},
+    {"file":"approved-demo.part07.b64","bytes":5733,"sha256":"fef5ac4938f82a7f65943bfc70ff03b1012cd9e32d3e7d86e3b910d829ea4887"}
+  ]
+}
