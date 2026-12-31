@@ -63,3 +63,12 @@ Nhánh làm việc: ai/chatgpt. Chỉ ChatGPT/điều phối viên cập nhật 
 - Yêu cầu: dùng ảnh logo đỏ-cam trên nền tối chủ dự án gửi. Giữ file nguồn, tạo biến thể kỹ thuật đúng vùng an toàn Android; không tự đổi màu giao diện. Kiểm thử Android chưa chạy.
 - Đã thực hiện: giữ hình gốc 2048×2048, tạo adaptive foreground 432×432 căn vùng an toàn, monochrome cho themed icons; icon mặc định/round ở 5 mật độ cho main/debug, đổi màu nền launcher và splash sang #0F1420. Biểu tượng thay thế/nhận diện màu toàn ứng dụng không thay đổi.
 - Kiểm tra: xem preview raster dạng vuông/tròn và đơn sắc; kiểm tra dimensions/alpha và XML. Build và runtime NOT RUN. Bàn giao Codex: giữ build VI-010 đang chạy, lần build tiếp theo fetch commit VI-017; kiểm thử cả cài mới/cập nhật, icon Android launcher, themed icon và splash. Antigravity giữ logo mới, không chỉnh file nhận diện này trong VI-013. Chưa merge master.
+
+## 31/12/2026 (GMT+7) — VI-018 (chốt thiết kế, bắt đầu tích hợp Android)
+- AI: ChatGPT; nhánh ai/chatgpt; base 0196e3cf9fe7755f865442268a598f9b0977649a.
+- Trạng thái: REVIEW (đặc tả và kế hoạch); triển khai Android chưa nghiệm thu.
+- Phạm vi: docs/VITUBE_2_0_APPROVED_SPEC.md, nhật ký ChatGPT, bảng nhiệm vụ. Không sửa Kotlin/XML, không thay đổi ai/codex hay ai/antigravity vì chưa xác nhận tình trạng local hiện tại.
+- Đã thực hiện: bỏ nút Về màn hình điện thoại (demo) trong HTML cuối; giữ PiP thật trong yêu cầu Android; 9/9 nhóm thiết kế đã duyệt và bổ sung ngôn ngữ âm thanh, nhấn giữ 2x. Đặc tả đã push ở 990a1b5a12d268dc49526fa28954e92024983039.
+- Kiểm thử: node --check script HTML PASS; render trực quan bản cuối NOT RUN; build APK/runtime Android NOT RUN. Dữ liệu HTML là mô phỏng.
+- Đã đọc 3 nhánh, AGENTS và nhật ký; HomeViewModel trên ai/codex đang hardcode MUSIC cho Home, cần xác minh nguồn Home/VN và lỗi kiosk trước tiên. Nhánh Codex 1f547dbcd9850a57c963f659ce4efab1f0bb4c91. Không thể xác minh thay đổi chưa commit trên Windows.
+- Bàn giao: Codex đọc đặc tả trên ai/chatgpt, kiểm tra worktree sạch, tích hợp chọn lọc thay đổi tiếng Việt/logo và UI đã duyệt, ưu tiên sửa P0 dữ liệu và trạng thái tải, tiếp theo các nhóm chức năng; kiểm tra unit, build và runtime theo từng mốc. Chưa giao tác vụ trực tiếp vào phiên Codex, cần chủ dự án khởi động trong VS Code. Không merge master.
