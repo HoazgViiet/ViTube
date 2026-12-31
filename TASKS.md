@@ -14,6 +14,8 @@ Cập nhật: 31/12/2026 (GMT+7).
 | VI-006 | Thiết lập phối hợp ba AI | ChatGPT | REVIEW | tài liệu và nhánh AI | Chủ dự án kiểm tra hướng dẫn, quy tắc và kết nối nhật ký |
 | VI-007 | Kết nối Antigravity và đồng bộ nhật ký | Antigravity / ChatGPT xác minh | DONE | chỉ nhật ký Antigravity | [Commit e446095](https://github.com/HoazgViiet/ViTube/commit/e4460954f85969391da641027f8b1242374b5610); đã đọc được nhật ký trên GitHub, không đổi code |
 
+| VI-018 | Chốt đặc tả ViTube 2.0 và điều phối triển khai | ChatGPT / Codex | REVIEW (thiết kế); Android TODO | [Đặc tả đã duyệt](docs/VITUBE_2_0_APPROVED_SPEC.md) | 9/9 nhóm đã duyệt; tích hợp trên ai/codex sau kiểm tra worktree, ưu tiên P0 dữ liệu, chưa build/runtime |
+
 ## Trạng thái
 - TODO: chưa được bắt đầu hoặc mới đề xuất.
 - IN_PROGRESS: đã có người nhận, có thời điểm và phạm vi rõ ràng.
