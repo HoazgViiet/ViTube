@@ -204,3 +204,13 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - Nhánh / base SHA: ai/codex / `d4a73064c`; worktree sạch sau khi push M3.
 - Phạm vi: `:app:testDebugUnitTest`, `:app:lintDebug`, `:app:assembleDebug`; xác minh APK output/checksum; dò lại AVD/thiết bị mà không thay cài đặt toàn máy.
 - Runtime install/update, media thật, permission, screenshot native và thao tác mạng: NOT_RUN nếu thiết bị vẫn vắng mặt; khi kết thúc giữ trạng thái REVIEW/BLOCKED, không gắn DONE cho toàn VI-018.
+
+## 2026-12-31 17:31 (GMT+7) — VI-018/M4 (QA cuối trong môi trường hiện có)
+- AI: Codex
+- Trạng thái: REVIEW; runtime acceptance BLOCKED do không có AVD/emulator executable hoặc thiết bị Android online.
+- Source trước báo cáo: `e04f5290eb03538a7527b8f8ab06a816535c337f` trên ai/codex; thay đổi cuối cùng là lint annotation cho các chuỗi chỉ có tiếng Anh/Việt.
+- Lệnh: `:app:testDebugUnitTest :app:lintDebug :app:assembleDebug` PASS, exit 0. Unit: 14 tests, 0 failures/errors/skipped. `lintDebug` task PASS nhưng HTML report vẫn thống kê 580 errors và 331 warnings (đa số MissingTranslation trên nhiều locale và findings cũ như predictive-back/constraints/opt-in); 7 MissingTranslation do chuỗi mới đã được loại khỏi report bằng annotation có chủ đích, còn 580 finding khác chưa xử lý. Không coi lint sạch.
+- APK debug: `app/build/outputs/apk/debug/app-debug.apk`, 25,412,115 bytes; SHA-256 `31C96B05D53A6F94BCBEB4BAD09A3496A9C67E7B23B4478AEB763AC7CDAC5B1D`. APK chỉ dành cho thử nghiệm.
+- Chưa chạy: install sạch/nâng cấp, giữ dữ liệu, ảnh Android, touch/2x/audio selection, live DVR, PiP, MediaStore/storage permission, notification permission, network/live source thật. `adb devices -l` ở lần trước treo khi khởi động daemon; không có emulator binary/AVD trong SDK/user profile đã kiểm tra.
+- Blocker tổng VI-018: cần thiết bị Android online để nghiệm thu runtime; cần thiết kế/migration an toàn sang public MediaStore/SAF; source chưa expose search advanced filters hoặc Music date facets, nên không tạo filter giả; Settings chưa được tổ chức đủ theo các nhóm trong spec.
+- Bước tiếp theo: Hoàng Việt/điều phối viên review commits `6cb8e51ec` → `d4a73064c` và môi trường cung cấp thiết bị online; VI-018 vẫn REVIEW, không DONE.
