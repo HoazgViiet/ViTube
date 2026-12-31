@@ -165,3 +165,14 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - Kết quả hiện tại: M1 unit/build PASS (14 tests); không có emulator/AVD hoặc thiết bị online nên UI/player runtime NOT_RUN.
 - Mục tiêu M2: ghép UI theo demo đã checksum-verify, giữ thứ tự tab, loại hàng/nút bị xóa; dùng metadata/Media3 thật cho audio track, double-tap, hold 2x, PiP và live edge; đánh dấu capability không có là BLOCKED.
 - Bước tiếp theo: đọc player code/settings/resource IDs và review VI-013 XML cùng màn hình HTML; tránh chép đè các thay đổi Codex Home/M1.
+
+## 2026-12-31 17:13 (GMT+7) — VI-018/M2 (UI và trình phát)
+- AI: Codex
+- Trạng thái: REVIEW
+- Nhánh / base SHA: ai/codex / `415776acc`.
+- Phạm vi file: `fragment_home.xml`, `HomeFragment.kt` (bỏ bộ chọn vùng đã bị ẩn); `CustomExoPlayerView.kt`, `PlayerGestureController.kt`, `PlayerHelper.kt`, `exo_styled_player_control_view.xml`, `values/strings.xml`, `values-vi/strings.xml`.
+- Đã làm: tua đôi và nút tua bị khóa khi livestream không seekable; tua live dùng năng lực seekable Media3; thêm nhãn độ trễ từ `currentLiveOffset` và nút Về trực tiếp gọi `seekToDefaultPosition()` khi live edge có dữ liệu; hiển thị “Nguồn này không hỗ trợ tua” khi thiếu offset; giữ hold 2x cho VOD, khôi phục tốc độ khi thả/hủy, mất focus, rời view hoặc đổi media item. Audio track chỉ hiện ngôn ngữ; giữ nhãn Bản gốc khi role metadata đánh dấu main, bỏ nhãn lồng tiếng.
+- Kiểm tra: `git diff --check` PASS; `:app:testDebugUnitTest :app:assembleDebug` PASS (58 actionable tasks, 22 executed, 36 up-to-date; 14 tests, 0 failures/errors/skipped). Build có cảnh báo KSP index và deprecated API hiện hữu.
+- APK debug: `app/build/outputs/apk/debug/app-debug.apk`, 25,409,703 bytes; SHA-256 `964E7B8C667CA08EC8F21B37099D53CA3128A053A020E0BA8DDD2F764D503AC6`.
+- Chưa kiểm chứng runtime: không có AVD/emulator executable hay thiết bị online; UI comparison Android, live DVR, track switching, gesture timing/cancel, PiP và behavior khi install/update vẫn NOT_RUN. `currentLiveOffset`/seekability chỉ dùng khi Media3 cung cấp; nguồn không có metadata được báo không hỗ trợ, không mô phỏng DVR.
+- Bước tiếp theo: checkpoint M3, rà soát Music/Search/Subscriptions/Downloads/Library/Settings/Notifications/Live theo acceptance; chia phạm vi theo nhóm và chỉ tích hợp capability có nguồn thật.

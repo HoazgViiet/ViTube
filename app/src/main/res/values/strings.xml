@@ -136,6 +136,9 @@
     <string name="player">Player</string>
     <string name="appearance_summary">Adjust the app to your liking</string>
     <string name="live">Live</string>
+    <string name="go_live">Go live</string>
+    <string name="live_delay">%1$s behind live</string>
+    <string name="live_seek_unavailable">Seeking unavailable</string>
     <string name="upcoming">Upcoming</string>
     <string name="shareTo">Share URL to</string>
     <string name="normal_views">%1$s views%2$s</string>

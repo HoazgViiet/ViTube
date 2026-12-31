@@ -114,7 +114,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             fetchHomeFeed()
         }
 
-        binding.trendingRegion.isGone = true
         binding.trendingCategory.isGone = true
         binding.homeTab.setOnClickListener { fetchHomeFeed() }
         binding.musicTab.setOnClickListener {

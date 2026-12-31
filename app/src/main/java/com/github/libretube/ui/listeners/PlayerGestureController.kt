@@ -89,8 +89,7 @@ class PlayerGestureController(activity: BaseActivity, private val listener: Play
                 if (isMoving) listener.onSwipeEnd()
                 isMoving = false
 
-                if (longPressInProgress) listener.onLongPressEnd()
-                longPressInProgress = false
+                cancelLongPress()
             }
         }
 
@@ -98,6 +97,12 @@ class PlayerGestureController(activity: BaseActivity, private val listener: Play
         if (!scaleGestureWasInProgress) gestureDetector.onTouchEvent(event)
 
         return true
+    }
+
+    fun cancelLongPress() {
+        if (!longPressInProgress) return
+        listener.onLongPressEnd()
+        longPressInProgress = false
     }
 
     private inner class ScaleGestureListener : ScaleGestureDetector.OnScaleGestureListener {

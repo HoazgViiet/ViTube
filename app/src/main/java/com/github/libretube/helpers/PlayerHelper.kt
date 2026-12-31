@@ -670,17 +670,18 @@ object PlayerHelper {
         audioLanguageAndRoleFlags: Pair<String?, @C.RoleFlags Int>,
     ): String {
         val audioLanguage = audioLanguageAndRoleFlags.first
-        return context.getString(R.string.audio_track_format)
-            .format(
-                if (audioLanguage == null) {
-                    context.getString(R.string.unknown_audio_language)
-                } else {
-                    Locale.forLanguageTag(audioLanguage)
-                        .getDisplayName(Locale.getDefault())
-                        .ifEmpty { context.getString(R.string.unknown_audio_language) }
-                },
-                getDisplayAudioTrackTypeFromFormat(context, audioLanguageAndRoleFlags.second)
+        val languageName = audioLanguage?.let {
+            Locale.forLanguageTag(it).getDisplayName(Locale.getDefault())
+        }.orEmpty().ifEmpty { context.getString(R.string.unknown_audio_language) }
+        val isOriginal = audioLanguageAndRoleFlags.second and C.ROLE_FLAG_MAIN == C.ROLE_FLAG_MAIN
+        return if (isOriginal) {
+            context.getString(R.string.audio_track_format).format(
+                languageName,
+                context.getString(R.string.original_or_main_audio_track)
             )
+        } else {
+            languageName
+        }
     }
 
     /**

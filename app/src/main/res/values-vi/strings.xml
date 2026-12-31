@@ -82,6 +82,9 @@
     <string name="player">Trình phát</string>
     <string name="appearance_summary">Tinh chỉnh ứng dụng theo ý thích của bạn</string>
     <string name="live">Trực tiếp</string>
+    <string name="go_live">Về trực tiếp</string>
+    <string name="live_delay">Chậm %1$s so với trực tiếp</string>
+    <string name="live_seek_unavailable">Nguồn này không hỗ trợ tua</string>
     <string name="defaultIcon">Mặc định</string>
     <string name="notgmail">Dành cho tài khoản Piped</string>
     <string name="playlistCreated">Danh sách phát đã được tạo.</string>

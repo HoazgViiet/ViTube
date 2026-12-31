@@ -29,6 +29,7 @@ import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.media3.common.C
+import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.common.text.Cue
@@ -217,6 +218,10 @@ class CustomExoPlayerView(
         controllerAutoShow = false
 
         binding.fullscreen.setOnClickListener { playerCallback.toggleFullscreen() }
+        binding.goLive.setOnClickListener {
+            player?.takeIf { playerCallback.isVideoLive() && it.isCurrentMediaItemSeekable }
+                ?.seekToDefaultPosition()
+        }
 
         resizeMode = resizeModePref
 
@@ -354,6 +359,10 @@ class CustomExoPlayerView(
         }
 
         player.addListener(object : Player.Listener {
+            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                playerGestureController.cancelLongPress()
+            }
+
             override fun onEvents(player: Player, events: Player.Events) {
                 super.onEvents(player, events)
                 this@CustomExoPlayerView.onPlaybackEvents(player, events)
@@ -760,6 +769,7 @@ class CustomExoPlayerView(
     }
 
     private fun rewind() {
+        if (playerCallback.isVideoLive() && player?.isCurrentMediaItemSeekable != true) return
         player?.seekBy(-PlayerHelper.seekIncrement)
 
         // show the rewind button
@@ -780,6 +790,7 @@ class CustomExoPlayerView(
     }
 
     private fun forward() {
+        if (playerCallback.isVideoLive() && player?.isCurrentMediaItemSeekable != true) return
         player?.seekBy(PlayerHelper.seekIncrement)
 
         // show the forward button
@@ -1215,12 +1226,28 @@ class CustomExoPlayerView(
         val position = player?.currentPosition?.div(1000) ?: 0
         val duration = player?.duration?.takeIf { it != C.TIME_UNSET }?.div(1000) ?: 0
         val timeLeft = duration - position
+        val currentPlayer = player
+        val isLive = playerCallback.isVideoLive()
 
         binding.position.text =
-            if (playerCallback.isVideoLive()) context.getString(R.string.live) else DateUtils.formatElapsedTime(
+            if (isLive) context.getString(R.string.live) else DateUtils.formatElapsedTime(
                 position
             )
-        binding.timeLeft.text = "-${DateUtils.formatElapsedTime(timeLeft)}"
+        binding.timeLeft.text = if (isLive) {
+            if (currentPlayer != null && currentPlayer.currentLiveOffset != C.TIME_UNSET) {
+                context.getString(
+                    R.string.live_delay,
+                    DateUtils.formatElapsedTime(currentPlayer.currentLiveOffset.coerceAtLeast(0L) / 1000)
+                )
+            } else {
+                context.getString(R.string.live_seek_unavailable)
+            }
+        } else {
+            "-${DateUtils.formatElapsedTime(timeLeft)}"
+        }
+        binding.goLive.isVisible = isLive && currentPlayer != null &&
+            currentPlayer.isCurrentMediaItemSeekable && currentPlayer.currentLiveOffset != C.TIME_UNSET &&
+            currentPlayer.currentLiveOffset > LIVE_EDGE_BUTTON_THRESHOLD_MS
 
         runnableHandler.postDelayed(100, UPDATE_POSITION_TOKEN, this::updateCurrentPosition)
     }
@@ -1249,11 +1276,13 @@ class CustomExoPlayerView(
 
     override fun onDoubleTapLeftScreen() {
         if (!PlayerHelper.doubleTapToSeek) return
+        if (playerCallback.isVideoLive() && player?.isCurrentMediaItemSeekable != true) return
         rewind()
     }
 
     override fun onDoubleTapRightScreen() {
         if (!PlayerHelper.doubleTapToSeek) return
+        if (playerCallback.isVideoLive() && player?.isCurrentMediaItemSeekable != true) return
         forward()
     }
 
@@ -1307,8 +1336,10 @@ class CustomExoPlayerView(
     override fun onLongPress() {
         if (!PlayerHelper.longPressFastForward) return
 
-        backgroundBinding.fastForwardView.isVisible = true
         val player = player ?: return
+        if (playerCallback.isVideoLive()) return
+
+        backgroundBinding.fastForwardView.isVisible = true
 
         // using the fast forward action wouldn't change anything in this case
         if (player.playbackParameters.speed >= PlayerHelper.MAXIMUM_PLAYBACK_SPEED) {
@@ -1381,6 +1412,16 @@ class CustomExoPlayerView(
         if (!useController) return false
 
         return playerGestureController.onTouchEvent(event)
+    }
+
+    override fun onWindowFocusChanged(hasWindowFocus: Boolean) {
+        super.onWindowFocusChanged(hasWindowFocus)
+        if (!hasWindowFocus) playerGestureController.cancelLongPress()
+    }
+
+    override fun onDetachedFromWindow() {
+        playerGestureController.cancelLongPress()
+        super.onDetachedFromWindow()
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
@@ -1473,6 +1514,7 @@ class CustomExoPlayerView(
         private const val SUBTITLE_BOTTOM_PADDING_FRACTION = 0.158f
         private const val ANIMATION_DURATION = 100L
         private const val AUTO_HIDE_CONTROLLER_DELAY = 2000L
+        private const val LIVE_EDGE_BUTTON_THRESHOLD_MS = 3000L
         private val LANDSCAPE_MARGIN_HORIZONTAL = 20f.dpToPx()
         private val LANDSCAPE_MARGIN_HORIZONTAL_NONE = 0f.dpToPx()
     }
