@@ -2,6 +2,8 @@ package com.github.libretube.ui.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupWithNavController
@@ -17,13 +19,11 @@ class SettingsActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         val navController = binding.settings.getFragment<NavHostFragment>().navController
         setSupportActionBar(binding.toolbar)
         setContentView(binding.root)
 
-        // ensure that the toolbar's back button is always visible
         val appBarConfiguration = AppBarConfiguration.Builder()
             .setFallbackOnNavigateUpListener {
                 finish()
@@ -37,22 +37,39 @@ class SettingsActivity : BaseActivity() {
         }
     }
 
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        super.onCreateOptionsMenu(menu)
+        menuInflater.inflate(R.menu.vitube_settings_actions, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == R.id.action_settings) {
+            // Close settings rather than launching a new MainActivity.
+            // The previous activity retains its navigation and player state.
+            finish()
+            return true
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-
-        if (intent.data!!.host == "login_callback") {
-            val token = intent.data?.getQueryParameter("token")
+        // Reopening settings with SINGLE_TOP need not carry a callback URI.
+        val data = intent.data ?: return
+        if (data.host == "login_callback") {
+            val token = data.getQueryParameter("token")
             if (token == null) {
                 toastFromMainThread(R.string.error)
                 return
             }
             PreferenceHelper.setToken(token)
-        } else if (intent.data!!.path == "delete_callback") {
+        } else if (data.path == "delete_callback") {
             PreferenceHelper.setToken("")
         }
 
-        // update visible login/logout settings
-        binding.settings.getFragment<NavHostFragment>().childFragmentManager.fragments.filterIsInstance<DataManagementSettings>()
+        binding.settings.getFragment<NavHostFragment>().childFragmentManager.fragments
+            .filterIsInstance<DataManagementSettings>()
             .firstOrNull()?.toggleAuthAccountActionsUI(true)
     }
 
