@@ -2,6 +2,8 @@
 
 Nhiệm vụ VI-018. Chủ dự án đã duyệt triển khai Android trên `ai/codex`. Tài liệu này là bàn giao để Codex thực thi trong phiên làm việc của chủ dự án, không phải thông báo Codex đã chạy. Không merge `master`.
 
+> Cập nhật sau review APK: đọc [các cổng sửa và nghiệm thu từng phần](docs/VI_018_REPAIR_GATES.md) trước khi tiếp tục. Đã có ba commit sửa source 000e185f, 9ae332c, c9c7a12; không áp lại patch cũ. Chạy `python scripts/check_vi018_repairs.py` rồi unit/lint/build và kiểm thử thiết bị. Giao diện và nguồn media toàn dự án chưa được nghiệm thu.
+
 ## Trước khi viết mã
 1. Đọc `AGENTS.md`; kiểm tra `git status`, nhánh, HEAD, thay đổi chưa commit và nhật ký. Bảo toàn mọi công việc local, không `reset --hard`, `clean` hay force-push. Fetch và cập nhật fast-forward chỉ khi an toàn. Nếu có xung đột hoặc đồng thời có người sửa cùng file, dừng phần đó và báo rõ.
 2. Đọc [đặc tả đã duyệt](docs/VITUBE_2_0_APPROVED_SPEC.md), [quy tắc triển khai](docs/design/vitube-2.0/IMPLEMENTATION_CONTRACT.md), [nghiệm thu Android](docs/design/vitube-2.0/ACCEPTANCE.md).
