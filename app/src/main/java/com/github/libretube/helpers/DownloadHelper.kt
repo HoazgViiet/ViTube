@@ -27,8 +27,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.nio.file.Path
+import java.nio.file.Files
 import kotlin.io.path.createDirectories
-import kotlin.io.path.deleteIfExists
 import kotlin.io.path.div
 
 object DownloadHelper {
@@ -150,19 +150,20 @@ object DownloadHelper {
         return downloadInfo
     }
 
-    suspend fun deleteDownloadIncludingFiles(downloadWithItems: DownloadWithItems) {
+    suspend fun deleteDownloadIncludingFiles(downloadWithItems: DownloadWithItems): Boolean {
         val download = downloadWithItems.download
         val items = downloadWithItems.downloadItems
 
-        items.forEach {
-            it.path.deleteIfExists()
-        }
-        runCatching {
-            download.thumbnailPath?.deleteIfExists()
+        try {
+            items.forEach { Files.deleteIfExists(it.path) }
+            download.thumbnailPath?.let { Files.deleteIfExists(it) }
+        } catch (_: Exception) {
+            return false
         }
 
         withContext(Dispatchers.IO) {
             DatabaseHolder.Database.downloadDao().deleteDownload(download)
         }
+        return true
     }
 }

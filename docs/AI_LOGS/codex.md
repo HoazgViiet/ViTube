@@ -184,3 +184,16 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - Phạm vi dự kiến: đối chiếu 9 nhóm với `ACCEPTANCE.md`; rà code hiện có cho Music, Search, Subscriptions, Downloads, Library, Settings, Notifications, Live; chỉ sửa các mismatch có đủ bằng chứng source/test.
 - Giới hạn đã biết: không có thiết bị Android để xác minh runtime, permission, download thật, notification, live hoặc PiP; không thay nguồn/engine ngoài capability có bằng chứng.
 - Bước tiếp theo: lập danh sách các tiêu chí đã có, thiếu hoặc BLOCKED từ code/resources/repositories thật trước khi sửa.
+
+## 2026-12-31 17:22 (GMT+7) — VI-018/M3 (triển khai và rà soát nhóm chức năng)
+- AI: Codex
+- Trạng thái: REVIEW — có thay đổi native; các tiêu chí phụ thuộc nguồn/storage/runtime còn BLOCKED hoặc NOT_RUN.
+- Nhánh / base SHA: ai/codex / `b0184240a`.
+- Phạm vi file: `LibraryFragment.kt`, `fragment_library.xml`; `DownloadHelper.kt`, `DownloadsAdapter.kt`, `DownloadPlaylistsAdapter.kt`; `PreferenceKeys.kt`, `PlayerHelper.kt`, `OnlinePlayerService.kt`, `player_settings.xml`, chuỗi tiếng Anh/Việt.
+- Đã làm: Library có hàng ngang Tiếp tục xem và Xem tất cả tới lịch sử; xóa download chỉ xóa DB sau khi OS xác nhận xóa các tệp, lỗi giữ mục và báo người dùng; thêm tùy chọn ưu tiên track tiếng Việt bằng Media3 khi có metadata ngôn ngữ, yêu cầu role Bản gốc làm fallback, tắt tùy chọn thì bỏ preference ngôn ngữ. Audio track vẫn chỉ hiện tên ngôn ngữ và nhãn Bản gốc khi nguồn gắn role main.
+- Đã đối chiếu source: Music dùng kiosk `trending_music`, search category/suggestion/page có thật; đăng ký cục bộ, nhóm kênh, JSON/CSV/YouTube Takeout import-export đã có; notification là polling có global/shorts/time/network preferences; Live dùng kiosk `live`, không có lịch reminder trong UI; lịch sử và playlist cục bộ đã có.
+- BLOCKED theo bằng chứng code: SEARCH-02 bộ lọc ngày/thời lượng/chất lượng/sort không được expose bởi repository hiện tại (NewPipe adapter chỉ truyền content filter category, `ContentItem` không có quality); MUSIC-02 lọc 1/7/30 ngày/official chart không có metadata/capability tương ứng; DL-02 file hiện lưu dưới `getExternalFilesDir()` và DB dùng `Path`, chưa phải thư mục Movies/ViTube, Music/ViTube công khai qua MediaStore/SAF. Không tạo control giả hoặc di chuyển dữ liệu/đổi schema không an toàn trong mốc này. Settings main hiện chưa ánh xạ đủ nhóm Music/Downloads/Privacy/Storage/About như spec.
+- Kiểm tra: `git diff --check` PASS; `:app:testDebugUnitTest :app:assembleDebug` PASS (58 actionable tasks, 21 executed, 37 up-to-date; 14 tests, 0 failures/errors/skipped). Build có cảnh báo KSP index và deprecated API.
+- APK debug hiện tại: `app/build/outputs/apk/debug/app-debug.apk`, 25,412,115 bytes; SHA-256 `31C96B05D53A6F94BCBEB4BAD09A3496A9C67E7B23B4478AEB763AC7CDAC5B1D`.
+- Runtime: tất cả kiểm thử chức năng/permission/đường dẫn tệp/hình native và install/update NOT_RUN; không có emulator/AVD hay thiết bị online. Mã nguồn/compile không chứng minh các tiêu chí đó.
+- Bước tiếp theo: checkpoint M4; chạy unit/lint/build từ commit cuối, lấy size/SHA APK, thử thiết bị nếu môi trường có sẵn; giữ các blocker và acceptance runtime chưa chạy ở trạng thái rõ ràng.

@@ -14,14 +14,17 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.github.libretube.R
+import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.api.PlaylistsHelper
 import com.github.libretube.api.obj.Playlists
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.databinding.FragmentLibraryBinding
 import com.github.libretube.enums.PlaylistType
+import com.github.libretube.enums.WatchHistoryStatus
 import com.github.libretube.enums.menuoption.PlayListSortModeBottomSheetItem
 import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.ceilHalf
@@ -30,6 +33,7 @@ import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.NavBarHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.repo.UserDataRepositoryHelper
+import com.github.libretube.ui.adapters.VideoCardsAdapter
 import com.github.libretube.ui.adapters.PlaylistBookmarkAdapter
 import com.github.libretube.ui.adapters.PlaylistsAdapter
 import com.github.libretube.ui.base.DynamicLayoutManagerFragment
@@ -49,6 +53,7 @@ class LibraryFragment : DynamicLayoutManagerFragment(R.layout.fragment_library) 
 
     private val playlistsAdapter = PlaylistsAdapter(PlaylistType.PRIVATE)
     private val playlistBookmarkAdapter = PlaylistBookmarkAdapter()
+    private val continueWatchingAdapter = VideoCardsAdapter(columnWidthDp = 250f)
 
     override fun setLayoutManagers(gridItems: Int) {
         _binding?.bookmarksRecView?.layoutManager = GridLayoutManager(context, gridItems.ceilHalf())
@@ -60,6 +65,13 @@ class LibraryFragment : DynamicLayoutManagerFragment(R.layout.fragment_library) 
         super.onViewCreated(view, savedInstanceState)
 
         binding.bookmarksRecView.adapter = playlistBookmarkAdapter
+        binding.continueWatchingRecView.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        binding.continueWatchingRecView.adapter = continueWatchingAdapter
+        binding.continueWatchingSeeAll.setOnClickListener {
+            findNavController().navigate(R.id.action_libraryFragment_to_watchHistoryFragment)
+        }
+        loadContinueWatching()
         // listen for playlists to become deleted
         playlistsAdapter.registerAdapterDataObserver(object :
             RecyclerView.AdapterDataObserver() {
@@ -168,6 +180,30 @@ class LibraryFragment : DynamicLayoutManagerFragment(R.layout.fragment_library) 
             if (bookmarks.isNotEmpty()) {
                 playlistBookmarkAdapter.submitList(bookmarks)
             }
+        }
+    }
+
+    private fun loadContinueWatching() {
+        if (!PreferenceHelper.getBoolean(PreferenceKeys.WATCH_HISTORY_TOGGLE, true)) return
+
+        lifecycleScope.launch {
+            val items = try {
+                withContext(Dispatchers.IO) {
+                    val (history, _) = UserDataRepositoryHelper.userDataRepository.getWatchHistory(
+                        20,
+                        null,
+                        WatchHistoryStatus.CONTINUE_WATCHING
+                    )
+                    DatabaseHelper.filterUnwatched(history.map { it.video })
+                }
+            } catch (e: Exception) {
+                Log.e(TAG(), "Failed to load continue watching items", e)
+                return@launch
+            }
+
+            val binding = _binding ?: return@launch
+            binding.continueWatchingSection.isVisible = items.isNotEmpty()
+            continueWatchingAdapter.submitList(items)
         }
     }
 

@@ -15,6 +15,7 @@ import com.github.libretube.databinding.VideoRowBinding
 import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.obj.DownloadWithItems
 import com.github.libretube.extensions.formatAsFileSize
+import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
@@ -174,12 +175,16 @@ class DownloadsAdapter(
 
     private fun deleteDownload(position: Int) {
         CoroutineScope(Dispatchers.IO).launch {
-            DownloadHelper.deleteDownloadIncludingFiles(getItem(position))
+            val deleted = DownloadHelper.deleteDownloadIncludingFiles(getItem(position))
 
             withContext(Dispatchers.Main) {
-                submitList(currentList.toMutableList().also {
-                    it.removeAt(position)
-                })
+                if (deleted) {
+                    submitList(currentList.toMutableList().also {
+                        if (position in it.indices) it.removeAt(position)
+                    })
+                } else {
+                    context.toastFromMainDispatcher(R.string.download_delete_failed)
+                }
             }
         }
     }
@@ -192,12 +197,13 @@ class DownloadsAdapter(
         }
 
         CoroutineScope(Dispatchers.IO).launch {
-            for (item in toDelete) {
-                DownloadHelper.deleteDownloadIncludingFiles(item)
-            }
+            val deletedItems = toDelete.filter { DownloadHelper.deleteDownloadIncludingFiles(it) }
 
             withContext(Dispatchers.Main) {
-                submitList(toKeep)
+                submitList(currentList - deletedItems.toSet())
+                if (deletedItems.size != toDelete.size) {
+                    context.toastFromMainDispatcher(R.string.download_delete_failed)
+                }
             }
         }
     }

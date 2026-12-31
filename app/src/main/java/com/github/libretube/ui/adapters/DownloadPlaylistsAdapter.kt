@@ -11,6 +11,7 @@ import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.db.obj.DownloadPlaylistWithDownload
 import com.github.libretube.helpers.DownloadHelper
 import com.github.libretube.helpers.ImageHelper
+import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CoroutineScope
@@ -64,23 +65,27 @@ class DownloadPlaylistAdapter(
      *
      * If [includeVideos] is set to true, all corresponding download items will be deleted as well.
      */
-    private fun deletePlaylist(position: Int, includeVideos: Boolean) {
+    private fun deletePlaylist(position: Int, includeVideos: Boolean, context: Context) {
         val playlist = getItem(position)!!
 
         CoroutineScope(Dispatchers.Main).launch {
-            withContext(Dispatchers.IO) {
+            val allVideosDeleted = withContext(Dispatchers.IO) {
+                var allDeleted = true
                 if (includeVideos) {
                     val downloads = DatabaseHolder.Database.downloadDao()
                         .getDownloadPlaylistByIdIncludingItems(playlist.downloadPlaylist.playlistId)
                         .downloadVideos
 
                     for (download in downloads) {
-                        DownloadHelper.deleteDownloadIncludingFiles(download)
+                        if (!DownloadHelper.deleteDownloadIncludingFiles(download)) allDeleted = false
                     }
                 }
 
                 DatabaseHolder.Database.downloadDao().deletePlaylistIncludingVideoRefs(playlist.downloadPlaylist)
+                allDeleted
             }
+
+            if (!allVideosDeleted) context.toastFromMainDispatcher(R.string.download_delete_failed)
 
             val updatedList = currentList.filter {
                 it.downloadPlaylist.playlistId != playlist.downloadPlaylist.playlistId
@@ -101,7 +106,7 @@ class DownloadPlaylistAdapter(
                 includeVideos = checked
             }
             .setPositiveButton(R.string.okay) { _, _ ->
-                deletePlaylist(position, includeVideos)
+                deletePlaylist(position, includeVideos, context)
             }
             .setNegativeButton(R.string.cancel, null)
             .show()

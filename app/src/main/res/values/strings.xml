@@ -137,6 +137,9 @@
     <string name="appearance_summary">Adjust the app to your liking</string>
     <string name="live">Live</string>
     <string name="go_live">Go live</string>
+    <string name="download_delete_failed">Could not remove one or more downloaded files.</string>
+    <string name="prefer_vietnamese_audio">Prefer Vietnamese audio</string>
+    <string name="prefer_vietnamese_audio_summary">Select Vietnamese when the source provides it; otherwise use its original/default track.</string>
     <string name="live_delay">%1$s behind live</string>
     <string name="live_seek_unavailable">Seeking unavailable</string>
     <string name="upcoming">Upcoming</string>
@@ -479,6 +482,7 @@
     <string name="default_or_unknown_audio_track">Default</string>
     <string name="unknown_or_no_audio">unknown or no audio</string>
     <string name="continue_watching">Continue watching</string>
+    <string name="see_all">See all</string>
     <string name="screen_orientation">Screen orientation</string>
     <string name="auto_generated">auto-generated</string>
     <string name="resolution_limited">limited</string>

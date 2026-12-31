@@ -83,6 +83,9 @@
     <string name="appearance_summary">Tinh chỉnh ứng dụng theo ý thích của bạn</string>
     <string name="live">Trực tiếp</string>
     <string name="go_live">Về trực tiếp</string>
+    <string name="download_delete_failed">Không thể xóa một hoặc nhiều tệp đã tải.</string>
+    <string name="prefer_vietnamese_audio">Ưu tiên âm thanh tiếng Việt</string>
+    <string name="prefer_vietnamese_audio_summary">Chọn tiếng Việt khi nguồn có; nếu không thì dùng bản gốc hoặc bản mặc định.</string>
     <string name="live_delay">Chậm %1$s so với trực tiếp</string>
     <string name="live_seek_unavailable">Nguồn này không hỗ trợ tua</string>
     <string name="defaultIcon">Mặc định</string>
@@ -325,6 +328,7 @@
     <string name="audio_only_mode">Chế độ chỉ âm thanh</string>
     <string name="play_automatically">Phát tự động</string>
     <string name="continue_watching">Tiếp tục xem</string>
+    <string name="see_all">Xem tất cả</string>
     <string name="backup_restore_summary">Nhập &amp; xuất danh sách đăng ký, danh sách phát, …</string>
     <string name="privacy_alert">Cảnh báo về quyền riêng tư</string>
     <string name="original_or_main_audio_track">Bản gốc</string>

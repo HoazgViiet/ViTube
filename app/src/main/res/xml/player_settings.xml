@@ -42,6 +42,13 @@
 
     <PreferenceCategory app:title="@string/behavior">
 
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_audio"
+            android:summary="@string/prefer_vietnamese_audio_summary"
+            app:key="prefer_vietnamese_audio"
+            app:title="@string/prefer_vietnamese_audio" />
+
         <com.github.libretube.ui.views.SliderPreference
             android:icon="@drawable/ic_skip"
             app:defValue="10.0"

@@ -120,6 +120,10 @@ open class OnlinePlayerService : AbstractPlayerService() {
         exoPlayer?.addListener(playerListener)
         trackSelector?.updateParameters {
             setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, isAudioOnlyPlayer)
+            setPreferredAudioLanguage(if (PlayerHelper.preferVietnameseAudio) "vi" else null)
+            setPreferredAudioRoleFlags(
+                if (PlayerHelper.preferVietnameseAudio) C.ROLE_FLAG_MAIN else 0
+            )
         }
     }
 

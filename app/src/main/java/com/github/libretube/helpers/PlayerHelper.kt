@@ -307,6 +307,12 @@ object PlayerHelper {
             false
         )
 
+    val preferVietnameseAudio: Boolean
+        get() = PreferenceHelper.getBoolean(
+            PreferenceKeys.PREFER_VIETNAMESE_AUDIO,
+            true
+        )
+
     private val alternativePiPControls: Boolean
         get() = PreferenceHelper.getBoolean(
             PreferenceKeys.ALTERNATIVE_PIP_CONTROLS,
