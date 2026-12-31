@@ -23,45 +23,45 @@ import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.databinding.FragmentTrendsBinding
 import com.github.libretube.databinding.FragmentTrendsContentBinding
 import com.github.libretube.extensions.serializable
-import com.github.libretube.helpers.LocaleHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.ui.adapters.VideoCardsAdapter
 import com.github.libretube.ui.base.DynamicLayoutManagerFragment
-import com.github.libretube.ui.models.TrendsViewModel
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.github.libretube.ui.models.ContentLoadState
 import com.github.libretube.ui.models.LoadFailureKind
+import com.github.libretube.ui.models.TrendsViewModel
 import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.launch
 
 class TrendsFragment : Fragment(R.layout.fragment_trends) {
     private var _binding: FragmentTrendsBinding? = null
     private val binding get() = _binding!!
+    private var tabMediator: TabLayoutMediator? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         _binding = FragmentTrendsBinding.bind(view)
-
         val categories = MediaServiceRepository.instance.getTrendingCategories()
-
-        val adapter = TrendsAdapter(this, categories)
-        binding.pager.adapter = adapter
-
-        if (categories.size <= 1) binding.tabLayout.isGone = true
-        TabLayoutMediator(binding.tabLayout, binding.pager) { tab, position ->
-            val category = categories[position]
-            tab.text = getString(category.titleRes)
-        }.attach()
+        binding.pager.adapter = TrendsAdapter(this, categories)
+        binding.tabLayout.isGone = categories.size <= 1
+        binding.trendingRegion.isGone = true
+        tabMediator = TabLayoutMediator(binding.tabLayout, binding.pager) { tab, position ->
+            tab.text = getString(categories[position].titleRes)
+        }.also { it.attach() }
 
         val initialCategory = categories.firstOrNull {
             it.name == PreferenceHelper.getString(PreferenceKeys.TRENDING_CATEGORY, TrendingCategory.MUSIC.name)
-        } ?: categories.first()
+        }
+        if (initialCategory != null) {
+            binding.pager.setCurrentItem(categories.indexOf(initialCategory), false)
+        }
+    }
 
-        val initialTabIndex = categories.indexOf(initialCategory)
-        val initialTab = binding.tabLayout.getTabAt(initialTabIndex)
-        binding.tabLayout.selectTab(initialTab)
-        binding.pager.setCurrentItem(initialTabIndex, false)
-
-        binding.trendingRegion.isGone = true
+    override fun onDestroyView() {
+        tabMediator?.detach()
+        tabMediator = null
+        _binding?.pager?.adapter = null
+        _binding = null
+        super.onDestroyView()
     }
 
     companion object {
@@ -78,21 +78,15 @@ class TrendsAdapter(fragment: Fragment, private val categories: List<TrendingCat
 
     override fun createFragment(position: Int): Fragment {
         val trendContentFragment = TrendsContentFragment().apply {
-            arguments = bundleOf(
-                IntentData.category to categories[position]
-            )
+            arguments = bundleOf(IntentData.category to categories[position])
         }
         fragments[position] = trendContentFragment
         return trendContentFragment
     }
 
-    override fun getItemCount(): Int {
-        return categories.size
-    }
+    override fun getItemCount(): Int = categories.size
 
-    fun getFragmentAt(position: Int): TrendsContentFragment? {
-        return fragments[position]
-    }
+    fun getFragmentAt(position: Int): TrendsContentFragment? = fragments[position]
 }
 
 class TrendsContentFragment : DynamicLayoutManagerFragment(R.layout.fragment_trends_content) {
@@ -110,14 +104,10 @@ class TrendsContentFragment : DynamicLayoutManagerFragment(R.layout.fragment_tre
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentTrendsContentBinding.bind(view)
         super.onViewCreated(view, savedInstanceState)
-
-        _category = requireArguments()
-            .serializable<TrendingCategory>(IntentData.category)!!
+        _category = requireArguments().serializable<TrendingCategory>(IntentData.category)!!
 
         val adapter = VideoCardsAdapter()
         binding.recview.adapter = adapter
-        binding.recview.layoutManager?.onRestoreInstanceState(viewModel.recyclerViewState)
-
         viewModel.trendingStates.observe(viewLifecycleOwner) { stateMap ->
             when (val state = stateMap[category] ?: ContentLoadState.Idle) {
                 ContentLoadState.Idle -> Unit
@@ -126,12 +116,13 @@ class TrendsContentFragment : DynamicLayoutManagerFragment(R.layout.fragment_tre
                     toggleLoadingIndicator(false)
                     binding.contentState.isGone = true
                     binding.recview.isVisible = true
-                    adapter.submitList(state.value)
+                    adapter.submitList(state.value) {
+                        _binding?.recview?.layoutManager?.onRestoreInstanceState(
+                            viewModel.getScrollState(category)
+                        )
+                    }
                 }
-                ContentLoadState.Empty -> showContentState(
-                    R.string.content_empty_vietnam,
-                    adapter
-                )
+                ContentLoadState.Empty -> showContentState(R.string.content_empty_vietnam, adapter)
                 is ContentLoadState.Error -> showContentState(
                     if (state.kind == LoadFailureKind.TIMEOUT) {
                         R.string.content_request_timeout
@@ -144,43 +135,42 @@ class TrendsContentFragment : DynamicLayoutManagerFragment(R.layout.fragment_tre
         }
 
         binding.contentStateRetry.setOnClickListener { refreshTrending() }
-
         binding.homeRefresh.isEnabled = true
-        binding.homeRefresh.setOnRefreshListener {
-            refreshTrending()
-        }
-
+        binding.homeRefresh.setOnRefreshListener { refreshTrending() }
         binding.recview.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
                 super.onScrollStateChanged(recyclerView, newState)
-                viewModel.recyclerViewState = recyclerView.layoutManager?.onSaveInstanceState()
+                if (newState == RecyclerView.SCROLL_STATE_IDLE &&
+                    viewModel.trendingStates.value.orEmpty()[category] is ContentLoadState.Content
+                ) {
+                    viewModel.saveScrollState(category, recyclerView.layoutManager?.onSaveInstanceState())
+                }
             }
         })
 
-        viewModel.fetchTrending(requireContext(), category)
-        lifecycleScope.launch {
-            // every time the user navigates to the fragment for the selected category,
-            // fetch the trends for the selected category if they're not yet cached or if the value
-            // for trending region has been changed
-            repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                val trendingRegion = PreferenceHelper.getTrendingRegion(requireContext())
-                val trendingVideos = viewModel.trendingVideos.value.orEmpty()[category]
-                if (trendingVideos == null || (trendingVideos.region != trendingRegion)) {
-                    refreshTrending()
-                }
+        // One entry point, tied to the view lifecycle. Do not start a second
+        // request in onViewCreated or load a hidden ViewPager page eagerly.
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.ensureTrending(requireContext(), category)
             }
         }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        // manually restore the recyclerview state due to https://github.com/material-components/material-components-android/issues/3473
-        binding.recview.layoutManager?.onRestoreInstanceState(viewModel.recyclerViewState)
+        _binding?.recview?.layoutManager?.onRestoreInstanceState(viewModel.getScrollState(category))
     }
 
     override fun onDestroyView() {
-        super.onDestroyView()
+        if (_category != null &&
+            viewModel.trendingStates.value.orEmpty()[category] is ContentLoadState.Content
+        ) {
+            viewModel.saveScrollState(category, _binding?.recview?.layoutManager?.onSaveInstanceState())
+        }
+        _binding?.recview?.adapter = null
         _binding = null
+        super.onDestroyView()
     }
 
     private fun toggleLoadingIndicator(show: Boolean) {
@@ -189,10 +179,7 @@ class TrendsContentFragment : DynamicLayoutManagerFragment(R.layout.fragment_tre
         if (show) binding.contentState.isGone = true else binding.homeRefresh.isRefreshing = false
     }
 
-    private fun showContentState(
-        messageRes: Int,
-        adapter: VideoCardsAdapter
-    ) {
+    private fun showContentState(messageRes: Int, adapter: VideoCardsAdapter) {
         toggleLoadingIndicator(false)
         adapter.submitList(emptyList())
         binding.recview.isGone = true
@@ -201,7 +188,6 @@ class TrendsContentFragment : DynamicLayoutManagerFragment(R.layout.fragment_tre
     }
 
     fun refreshTrending() {
-        toggleLoadingIndicator(true)
         viewModel.fetchTrending(requireContext(), category)
     }
 }
