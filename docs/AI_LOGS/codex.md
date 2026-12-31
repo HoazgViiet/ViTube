@@ -176,3 +176,11 @@ Nhánh mặc định: ai/codex. Chỉ Codex/chủ dự án cập nhật file nà
 - APK debug: `app/build/outputs/apk/debug/app-debug.apk`, 25,409,703 bytes; SHA-256 `964E7B8C667CA08EC8F21B37099D53CA3128A053A020E0BA8DDD2F764D503AC6`.
 - Chưa kiểm chứng runtime: không có AVD/emulator executable hay thiết bị online; UI comparison Android, live DVR, track switching, gesture timing/cancel, PiP và behavior khi install/update vẫn NOT_RUN. `currentLiveOffset`/seekability chỉ dùng khi Media3 cung cấp; nguồn không có metadata được báo không hỗ trợ, không mô phỏng DVR.
 - Bước tiếp theo: checkpoint M3, rà soát Music/Search/Subscriptions/Downloads/Library/Settings/Notifications/Live theo acceptance; chia phạm vi theo nhóm và chỉ tích hợp capability có nguồn thật.
+
+## 2026-12-31 17:14 (GMT+7) — VI-018/M3 (checkpoint trước rà soát)
+- AI: Codex
+- Trạng thái: IN_PROGRESS
+- Nhánh / base SHA: ai/codex / `de8076acf`; M2 đã push, worktree sạch.
+- Phạm vi dự kiến: đối chiếu 9 nhóm với `ACCEPTANCE.md`; rà code hiện có cho Music, Search, Subscriptions, Downloads, Library, Settings, Notifications, Live; chỉ sửa các mismatch có đủ bằng chứng source/test.
+- Giới hạn đã biết: không có thiết bị Android để xác minh runtime, permission, download thật, notification, live hoặc PiP; không thay nguồn/engine ngoài capability có bằng chứng.
+- Bước tiếp theo: lập danh sách các tiêu chí đã có, thiếu hoặc BLOCKED từ code/resources/repositories thật trước khi sửa.
